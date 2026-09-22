@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" src="/main.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Menu</title>
+</head>
+
+<body>
+  <header id="desitec-mega-menu">
+    <nav aria-label="Navegación principal" class="dt-menu-nav">
+      <div class="dt-menu-header">
+        <button id="mobile-back" type="button" aria-label="Volver al nivel anterior" hidden
+          class="dt-menu-icon-btn dt-menu-mobile-only">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"
+            aria-hidden="true">
+            <path d="M12.5 4.5 7 10l5.5 5.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a href="/" class="dt-menu-brand" aria-label="Inicio de Desitec">
+          <img src="./src/assets/Logotipo_Short_Desitec.png" alt="Desitec" class="dt-menu-brand-img">
+        </a>
+        <div class="dt-menu-actions">
+          <form role="search" action="/" method="get" class="dt-menu-search">
+            <label for="site-search" class="dt-menu-sr-only">Buscar en el sitio</label>
+            <input id="site-search" name="s" type="search" class="dt-menu-search-input">
+            <button type="submit" aria-label="Buscar" class="dt-menu-icon-btn">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+              </svg>
+            </button>
+          </form>
+          <a href="/bolsa/" aria-label="Bolsa de compras" class="dt-menu-icon-btn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+            </svg>
+          </a>
+          <button id="mobile-toggle" type="button" aria-controls="nav-links" aria-expanded="false"
+            aria-label="Abrir navegación" class="dt-menu-icon-btn dt-menu-mobile-only">
+            <svg class="dt-menu-hamburger" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+              stroke-width="1.4" aria-hidden="true">
+              <path d="M3 6h14M3 10h14M3 14h14" />
+            </svg>
+            <svg class="dt-menu-close is-hidden" width="20" height="20" viewBox="0 0 20 20" fill="none"
+              stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M5 5l10 10M15 5l-10 10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button id="mobile-close" type="button" aria-label="Cerrar navegación" class="dt-menu-icon-btn is-hidden">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"
+              aria-hidden="true">
+              <path d="M5 5l10 10M15 5l-10 10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="menu-region" class="dt-menu-region">
+        <ul id="nav-links" class="dt-menu-links">
+          <li data-menu-row="0">
+            <div class="dt-menu-branch dt-menu-branch--top">
+              <a id="services-link" href="https://www.desitec.com.mx/servicios/" class="dt-menu-link">
+                Servicios
+              </a>
+              <button id="services-toggle" type="button" data-menu-toggle aria-haspopup="true" data-level="0"
+                aria-controls="services-panel" aria-expanded="false" aria-label="Desplegar Servicios"
+                class="dt-menu-toggle">
+                <svg class="dt-menu-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                  stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div id="services-panel" hidden aria-labelledby="services-link" class="dt-menu-panel">
+              <div class="dt-menu-panel-grid">
+                <!-- Columna 1: Servicios. -->
+                <section data-menu-column="1" aria-label="Categorías de Servicios" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-catlist">
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-alarm-link"
+                          href="https://www.desitec.com.mx/empresa-de-alarma-contra-incendios/">
+                          Alarma de Incendio
+                        </a>
+                        <button id="services-alarm-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="services-alarm-panel" aria-expanded="false"
+                          aria-label="Desplegar Alarma de Incendio" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-fire-link" href="https://www.desitec.com.mx/sistema-contra-incendio/">
+                          Sistemas contra incendio
+                        </a>
+                        <button id="services-fire-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="services-fire-panel" aria-expanded="false"
+                          aria-label="Desplegar Sistemas contra incendio" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-firefighters-link" href="https://www.desitec.com.mx/equipo-de-bomberos/">
+                          Equipos de bombero
+                        </a>
+                        <!-- <button id="services-firefighters-toggle" type="button" data-menu-toggle
+  aria-haspopup="true" data-level="1"
+  aria-controls="services-firefighters-panel" aria-expanded="false"
+  aria-label="Desplegar Equipos de bombero" class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button> -->
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <span id="services-cctv-link" class="dt-menu-catlabel">CCTV</span>
+                        <button id="services-cctv-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="services-cctv-panel" aria-expanded="false"
+                          aria-label="Desplegar CCTV" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-networks-link"
+                          href="https://www.desitec.com.mx/telecomunicaciones/">Administración
+                          de redes</a>
+                        <button id="services-networks-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="services-networks-panel" aria-expanded="false"
+                          aria-label="Desplegar Administración de redes" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-voice-link" href="https://www.desitec.com.mx/voceo-y-notificacion/">Voceo y
+                          notificación</a>
+                        <!-- <button id="services-voice-toggle" type="button" data-menu-toggle
+  aria-haspopup="true" data-level="1"
+  aria-controls="services-voice-panel" aria-expanded="false"
+  aria-label="Desplegar Voceo y notificación" class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button> -->
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-access-link" href="https://www.desitec.com.mx/control-de-acceso/">Control de
+                          acceso</a>
+                        <!-- <button id="services-access-toggle" type="button" data-menu-toggle
+  aria-haspopup="true" data-level="1"
+  aria-controls="services-access-panel" aria-expanded="false"
+  aria-label="Desplegar Control de acceso" class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button> -->
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="services-grounding-link"
+                          href="https://www.desitec.com.mx/tierra-fisica-y-pararrayos/">Tierras
+                          físicas y pararrayos</a>
+                      </div>
+                    </li>
+                    <!-- <li>
+  <div data-menu-row="1" class="dt-menu-branch">
+  <a id="services-perimeter-link"
+  href="https://www.desitec.com.mx/mallas-electrificadas-en-leon/">Sistemas
+  perimetrales</a>
+  <button id="services-perimeter-toggle" type="button" data-menu-toggle
+  aria-haspopup="true" data-level="1"
+  aria-controls="services-perimeter-panel" aria-expanded="false"
+  aria-label="Desplegar Sistemas perimetrales" class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Alarma de Incendio. -->
+                <section id="services-alarm-panel" hidden data-menu-column="2" aria-labelledby="services-alarm-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-control-panel-link"
+  href="#demo-services-control-panel">Panel de control</a>
+  </div>
+  </li> -->
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-smoke-link"
+                          href="https://www.desitec.com.mx/detector-de-incendios/detector-de-humo/">Detectores
+                          de
+                          humo</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-photobeam-link"
+                          href="https://www.desitec.com.mx/detector-de-incendios/detector-humo-photobeam/">Detectores
+                          photobeam</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-heat-link"
+                          href="https://www.desitec.com.mx/detector-de-incendios/detectores-de-calor/">Detectores
+                          de
+                          calor</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-gas-link" href="https://www.desitec.com.mx/detectores-de-gas/">Detectores de
+                          gas</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Sistemas contra incendio. -->
+                <section id="services-fire-panel" hidden data-menu-column="2" aria-labelledby="services-fire-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-fire-intalacion-contra-incendio-link"
+  href="#demo-services-fire-intalacion-contra-incendio">Intalación
+  contra incendio</a>
+  <button id="services-fire-intalacion-contra-incendio-toggle"
+  type="button" data-menu-toggle aria-haspopup="true" data-level="2"
+  aria-controls="services-fire-intalacion-contra-incendio-panel"
+  aria-expanded="false"
+  aria-label="Desplegar Intalación contra incendio"
+  class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button>
+  </div>
+  </li> -->
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-fire-mantenimiento-contra-incendio-link"
+  href="#demo-services-fire-mantenimiento-contra-incendio">Mantenimiento
+  contra incendio</a>
+  <button id="services-fire-mantenimiento-contra-incendio-toggle"
+  type="button" data-menu-toggle aria-haspopup="true" data-level="2"
+  aria-controls="services-fire-mantenimiento-contra-incendio-panel"
+  aria-expanded="false"
+  aria-label="Desplegar Mantenimiento contra incendio"
+  class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button>
+  </div>
+  </li> -->
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-suppression-link"
+                          href="https://www.desitec.com.mx/sistema-contra-incendio/supresion-agentes-limpios/">Sistemas
+                          de supresión</a>
+                        <button id="services-suppression-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="2" aria-controls="services-suppression-panel" aria-expanded="false"
+                          aria-label="Desplegar Sistemas de supresión" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-extinguishers-link"
+  href="#demo-services-extinguishers">Venta de extintores</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- <section id="services-fire-intalacion-contra-incendio-panel" hidden data-menu-column="3"
+  aria-labelledby="services-fire-intalacion-contra-incendio-link"
+  class="dt-menu-column">
+  <ul role="menu" class="dt-menu-sublist">
+  <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-fire-intalacion-contra-incendio-instalacion-de-hidrantes-link"
+  href="#demo-services-fire-intalacion-contra-incendio-instalacion-de-hidrantes">Instalación
+  de hidrantes</a>
+  </div>
+  </li>
+  <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-fire-intalacion-contra-incendio-instalacion-de-rociadores-link"
+  href="#demo-services-fire-intalacion-contra-incendio-instalacion-de-rociadores">Instalación
+  de rociadores</a>
+  </div>
+  </li>
+  </ul>
+  </section> -->
+
+                <!-- <section id="services-fire-mantenimiento-contra-incendio-panel" hidden
+  data-menu-column="3"
+  aria-labelledby="services-fire-mantenimiento-contra-incendio-link"
+  class="dt-menu-column">
+  <ul role="menu" class="dt-menu-sublist">
+  <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-fire-mantenimiento-contra-incendio-mantenimiento-de-hidrantes-link"
+  href="#demo-services-fire-mantenimiento-contra-incendio-mantenimiento-de-hidrantes">Mantenimiento
+  de hidrantes</a>
+  </div>
+  </li>
+  <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-fire-mantenimiento-contra-incendio-mantenimiento-de-rociadores-link"
+  href="#demo-services-fire-mantenimiento-contra-incendio-mantenimiento-de-rociadores">Mantenimiento
+  de rociadores</a>
+  </div>
+  </li>
+  </ul>
+  </section> -->
+
+                <!-- Columna 3: Sistemas de supresión. -->
+                <section id="services-suppression-panel" hidden data-menu-column="3"
+                  aria-labelledby="services-suppression-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-water-link" href="#demo-services-water">Supresión con
+  agua</a>
+  </div>
+  </li>
+  <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-kitchens-link" href="#demo-services-kitchens">Supresión
+  para cocinas</a>
+  </div>
+  </li> -->
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="services-suppression-supresion-con-agente-limpio-sevo-system-link"
+                          href="https://www.desitec.com.mx/sevo-systems/">Supresión
+                          con agente limpio SEVO System</a>
+                      </div>
+                    </li>
+                    <!-- <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="services-suppression-sistema-de-gas-fk-5-1-12-link"
+  href="#demo-services-suppression-sistema-de-gas-fk-5-1-12">Sistema
+  de gas FK 5-1-12</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Equipos de bombero. -->
+                <section id="services-firefighters-panel" hidden data-menu-column="2"
+                  aria-labelledby="services-firefighters-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-firefighters-equipo-estructural-link"
+  href="#demo-services-firefighters-equipo-estructural">Equipo
+  estructural</a>
+  </div>
+  </li>
+  <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-firefighters-equipo-forestal-link"
+  href="#demo-services-firefighters-equipo-forestal">Equipo
+  forestal</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: CCTV. -->
+                <section id="services-cctv-panel" hidden data-menu-column="2" aria-labelledby="services-cctv-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-cctv-venta-e-instalacion-de-camaras-link"
+                          href="https://www.desitec.com.mx/camaras-de-seguridad/">Venta e
+                          instalación de cámaras</a>
+                      </div>
+                    </li>
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-cctv-camaras-de-vigilancia-y-alarmas-link"
+  href="#demo-services-cctv-camaras-de-vigilancia-y-alarmas">Cámaras
+  de vigilancia y alarmas</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Administración de redes. -->
+                <section id="services-networks-panel" hidden data-menu-column="2"
+                  aria-labelledby="services-networks-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-networks-cableado-estructurado-link"
+                          href="https://www.desitec.com.mx/cableado-estructurado/">Cableado
+                          estructurado</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="services-networks-fibra-optica-link"
+                          href="https://www.desitec.com.mx/telecomunicaciones/fibra-optica/">Fibra
+                          óptica</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Voceo y notificación. -->
+                <section id="services-voice-panel" hidden data-menu-column="2" aria-labelledby="services-voice-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-perimeter-cercas-electrificadas-link"
+  href="https://www.desitec.com.mx/mallas-electrificadas-en-leon/">Cercas
+  electrificadas</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Control de acceso. -->
+                <section id="services-access-panel" hidden data-menu-column="2" aria-labelledby="services-access-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-access-control-de-acceso-para-edificios-link"
+  href="#demo-services-access-control-de-acceso-para-edificios">Control
+  de acceso para edificios</a>
+  </div>
+  </li>
+  <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-access-control-de-acceso-vehicular-link"
+  href="#demo-services-access-control-de-acceso-vehicular">Control de
+  acceso vehicular</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Sistemas perimetrales. -->
+                <section id="services-perimeter-panel" hidden data-menu-column="2"
+                  aria-labelledby="services-perimeter-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <!-- <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-perimeter-cercas-electrificadas-link"
+  href="#demo-services-perimeter-cercas-electrificadas">Cercas
+  electrificadas</a>
+  </div>
+  </li>
+  <li>
+  <div data-menu-row="2" class="dt-menu-branch">
+  <a id="services-perimeter-alarmas-perimetrales-link"
+  href="#demo-services-perimeter-alarmas-perimetrales">Alarmas
+  perimetrales</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </li>
+          <li data-menu-row="0">
+            <div class="dt-menu-branch dt-menu-branch--top">
+              <a id="store-link" href="https://www.desitec.com.mx/tienda/" class="dt-menu-link">
+                Tienda
+              </a>
+              <button id="store-toggle" type="button" data-menu-toggle aria-haspopup="true" data-level="0"
+                aria-controls="store-panel" aria-expanded="false" aria-label="Desplegar Tienda" class="dt-menu-toggle">
+                <svg class="dt-menu-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                  stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div id="store-panel" hidden aria-labelledby="store-link" class="dt-menu-panel">
+              <div class="dt-menu-panel-grid">
+                <!-- Columna 1: Tienda. -->
+                <section data-menu-column="1" aria-label="Categorías de Tienda" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-catlist">
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-alarm-link" href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/">Alarma
+                          de incendio</a>
+                        <button id="store-alarm-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="store-alarm-panel" aria-expanded="false"
+                          aria-label="Desplegar Alarma de incendio" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/">Equipos
+                          contra
+                          incendio</a>
+                        <button id="store-equipos-contra-incendio-toggle" type="button" data-menu-toggle
+                          aria-haspopup="true" data-level="1" aria-controls="store-equipos-contra-incendio-panel"
+                          aria-expanded="false" aria-label="Desplegar Equipos contra incendio" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-agentes-extintores-link"
+                          href="https://www.desitec.com.mx/catalogo/agentes-extintores/">Agentes
+                          extintores</a>
+                        <button id="store-agentes-extintores-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="store-agentes-extintores-panel" aria-expanded="false"
+                          aria-label="Desplegar Agentes extintores" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/">Equipo
+                          de
+                          protección personal</a>
+                        <button id="store-equipo-de-proteccion-personal-toggle" type="button" data-menu-toggle
+                          aria-haspopup="true" data-level="1" aria-controls="store-equipo-de-proteccion-personal-panel"
+                          aria-expanded="false" aria-label="Desplegar Equipo de protección personal"
+                          class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/">Equipo
+                          de
+                          protección colectiva</a>
+                        <button id="store-equipo-de-proteccion-colectiva-toggle" type="button" data-menu-toggle
+                          aria-haspopup="true" data-level="1" aria-controls="store-equipo-de-proteccion-colectiva-panel"
+                          aria-expanded="false" aria-label="Desplegar Equipo de protección colectiva"
+                          class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/">Cámaras
+                          de vigilancia</a>
+                        <button id="store-camaras-de-vigilancia-toggle" type="button" data-menu-toggle
+                          aria-haspopup="true" data-level="1" aria-controls="store-camaras-de-vigilancia-panel"
+                          aria-expanded="false" aria-label="Desplegar Cámaras de vigilancia" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/">Telecomunicaciones</a>
+                        <button id="store-telecomunicaciones-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="1" aria-controls="store-telecomunicaciones-panel" aria-expanded="false"
+                          aria-label="Desplegar Telecomunicaciones" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-equipos-de-puesta-a-tierra-link"
+                          href="https://www.desitec.com.mx/catalogo/tierra-fisica/">Equipos de
+                          puesta a
+                          tierra</a>
+                        <button id="store-equipos-de-puesta-a-tierra-toggle" type="button" data-menu-toggle
+                          aria-haspopup="true" data-level="1" aria-controls="store-equipos-de-puesta-a-tierra-panel"
+                          aria-expanded="false" aria-label="Desplegar Equipos de puesta a tierra"
+                          class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="1" class="dt-menu-branch">
+                        <a id="store-control-de-acceso-link"
+                          href="https://www.desitec.com.mx/catalogo/sistema-de-control-de-acceso/">Control
+                          de acceso</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Alarma de incendio. -->
+                <section id="store-alarm-panel" hidden data-menu-column="2" aria-labelledby="store-alarm-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-stations-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/estacion-manual/">Estaciones
+                          manuales</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-alarm-paneles-de-control-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/paneles-de-control/">Paneles
+                          de control</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-alarm-sirenas-y-estrobos-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sirenas-estrobos/">Sirenas
+                          y estrobos</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-sensors-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sensores-de-incendio/">Sensores
+                          de
+                          incendio</a>
+                        <button id="store-sensors-toggle" type="button" data-menu-toggle aria-haspopup="true"
+                          data-level="2" aria-controls="store-sensors-panel" aria-expanded="false"
+                          aria-label="Desplegar Sensores de incendio" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-alarm-accesorios-de-alarma-de-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/accesorios-de-alarma-de-incendio/">Accesorios
+                          de alarma de incendio</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-alarm-fuentes-de-alimentacion-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/fuentes-de-alimentacion/">Fuentes
+                          de
+                          alimentación</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-alarm-cables-de-alarma-de-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/cable-para-alarmas-contra-incendios/">Cables
+                          de
+                          alarma de incendio</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Sensores de incendio. -->
+                <section id="store-sensors-panel" hidden data-menu-column="3" aria-labelledby="store-sensors-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-smoke-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sensores-de-incendio/sensores-de-humo/">Sensores
+                          de humo</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-beams-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sensores-de-incendio/photobeam/">Sensores
+                          de haz
+                          proyectado</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-sensors-sensores-de-calor-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sensores-de-incendio/sensores-de-calor/">Sensores
+                          de calor</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-sensors-sensores-de-gas-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sensores-de-incendio/detectores-de-gas/">Sensores
+                          de gas</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-sensors-sensores-de-flama-link"
+                          href="https://www.desitec.com.mx/catalogo/alarma-de-incendio/sensores-de-incendio/sensores-de-flama/">Sensores
+                          de flama</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Equipos contra incendio. -->
+                <section id="store-equipos-contra-incendio-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-equipos-contra-incendio-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-hidrantes-mangueras-y-monitres-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/hidrantes-y-mangueras/">Hidrantes,
+                          mangueras y monitres</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-rociadores-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/rociadores-contra-incendio/">Rociadores
+                          contra incendio</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-tuberias-y-conexiones-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/tuberias-y-conexiones/">Tuberías
+                          y conexiones</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-valvulas-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/valvulas-y-conexiones/">Válvulas</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-accesorios-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/hidrantes-herrajes-y-conexiones/">Accesorios
+                          contra incendio</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-medidores-de-flujo-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/medidores-de-flujo/">Medidores
+                          de flujo</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-bombas-portatiles-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/bombas-contra-incendio/">Bombas
+                          portátiles contra incendio</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-contra-incendio-arena-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/contra-incendio/arena-contra-incendio/">Arena
+                          contra incendio</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Agentes extintores. -->
+                <section id="store-agentes-extintores-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-agentes-extintores-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-agentes-extintores-espumas-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/agentes-extintores/espumas-contra-incendios/">Espumas
+                          contra incendio</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-agentes-extintores-sistema-ansul-link"
+                          href="https://www.desitec.com.mx/catalogo/agentes-extintores/ansul-r-102-sistema/">Sistema
+                          Ansul</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-agentes-extintores-accesorios-para-espuma-y-agentes-limpios-link"
+                          href="https://www.desitec.com.mx/catalogo/agentes-extintores/accesorios-de-sistemas-de-supresion-de-incendio/">Accesorios
+                          para espuma y agentes limpios</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Equipo de protección personal. -->
+                <section id="store-equipo-de-proteccion-personal-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-equipo-de-proteccion-personal-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-equipo-de-bomberos-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/equipo-para-brigadista/">Equipo
+                          de bomberos</a>
+                        <button id="store-equipo-de-proteccion-personal-equipo-de-bomberos-toggle" type="button"
+                          data-menu-toggle aria-haspopup="true" data-level="2"
+                          aria-controls="store-equipo-de-proteccion-personal-equipo-de-bomberos-panel"
+                          aria-expanded="false" aria-label="Desplegar Equipo de bomberos" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/proteccion-contra-caidas/">Protección
+                          contra caídas</a>
+                        <button id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-toggle" type="button"
+                          data-menu-toggle aria-haspopup="true" data-level="2"
+                          aria-controls="store-equipo-de-proteccion-personal-proteccion-contra-caidas-panel"
+                          aria-expanded="false" aria-label="Desplegar Protección contra caídas" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-camaras-de-seguridad-portatiles-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/camaras-de-seguridad-portatiles/">Cámaras
+                          de seguridad portátiles</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-detectores-de-gas-portatiles-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/detectores-de-gas-portatiles/">Detectores
+                          de gas portátiles</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-trajes-especiales-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/trajes-especiales-epp/">Trajes
+                          especiales</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Equipo de bomberos. -->
+                <section id="store-equipo-de-proteccion-personal-equipo-de-bomberos-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-equipo-de-proteccion-personal-equipo-de-bomberos-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-equipo-de-bomberos-trajes-de-bombero-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/equipo-para-brigadista/traje-de-bombero/">Trajes
+                          de bombero</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-equipo-de-bomberos-gabinetes-para-equipo-de-bombero-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/equipo-para-brigadista/gabinete-para-equipo-de-bombero/">Gabinetes
+                          para equipo de bombero</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-equipo-de-bomberos-equipos-de-respiracion-para-bombero-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/equipo-para-brigadista/dispositivos-de-respiracion/">Equipos
+                          de respiración para bombero</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-equipo-de-bomberos-accesorios-de-bombero-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/equipo-para-brigadista/accesorios-de-equipo-de-bombero/">Accesorios
+                          de bombero</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Protección contra caídas. -->
+                <section id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-panel" hidden
+                  data-menu-column="3"
+                  aria-labelledby="store-equipo-de-proteccion-personal-proteccion-contra-caidas-link"
+                  class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-areneses-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/proteccion-contra-caidas/arneses-de-seguridad/">Areneses</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-eslingas-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/proteccion-contra-caidas/eslingas-de-seguridad/">Eslingas</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-lineas-de-vida-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-personal/proteccion-contra-caidas/lineas-de-vida-autoretractil/">Líneas
+                          de vida</a>
+                      </div>
+                    </li>
+                    <!-- <li>
+  <div data-menu-row="3" class="dt-menu-branch">
+  <a id="store-equipo-de-proteccion-personal-proteccion-contra-caidas-equipo-de-descenso-y-rescate-link"
+  href="#demo-store-equipo-de-proteccion-personal-proteccion-contra-caidas-equipo-de-descenso-y-rescate">Equipo
+  de descenso y rescate</a>
+  </div>
+  </li> -->
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Equipo de protección colectiva. -->
+                <section id="store-equipo-de-proteccion-colectiva-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-equipo-de-proteccion-colectiva-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-equipos-de-primero-auxilios-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/botiquines-de-bombero/">Equipos
+                          de primero auxilios</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-regaderas-y-lavaojos-de-emergencia-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/lavaojos-portatiles/">Regaderas
+                          y lavaojos de emergencia</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-extintores-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/venta-de-extintores/">Extintores</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-fundas-para-extintores-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/venta-de-extintores/">Fundas
+                          para extintores</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-accesorios-para-extintores-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/accesorios-para-extintores/">Accesorios
+                          para extintores</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/">Señalética</a>
+                        <button id="store-equipo-de-proteccion-colectiva-senaletica-toggle" type="button"
+                          data-menu-toggle aria-haspopup="true" data-level="2"
+                          aria-controls="store-equipo-de-proteccion-colectiva-senaletica-panel" aria-expanded="false"
+                          aria-label="Desplegar Señalética" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-contencion-de-derrames-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/contencion-de-derrames/">Contención
+                          de derrames</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Señalética. -->
+                <section id="store-equipo-de-proteccion-colectiva-senaletica-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-equipo-de-proteccion-colectiva-senaletica-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-senales-de-advertencia-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/letreros-de-precaucion-advertencia/">Señales
+                          de advertencia</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-senales-de-prohibicion-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/letreros-restrictivos-y-prohibicion/">Señales
+                          de prohibición</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-senales-informativas-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/senales-informativas-letreros/">Señales
+                          informativas</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-senales-de-obligacion-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/senales-de-obligacion-letreros/">Señales
+                          de obligación</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-senales-de-equipos-contra-incendio-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/senales-contra-incendio-letreros/">Señales
+                          de equipos contra incendio</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-equipo-de-proteccion-colectiva-senaletica-senales-para-gasolineras-link"
+                          href="https://www.desitec.com.mx/catalogo/equipo-proteccion-colectiva/senalamientos-preventivos-y-de-seguridad/senaletica-para-gasolineras/">Señales
+                          para gasolineras</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Cámaras de vigilancia. -->
+                <section id="store-camaras-de-vigilancia-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-camaras-de-vigilancia-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-camaras-bullet-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/bullet/">Cámaras
+                          bullet</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-camaras-domo-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/domo/">Cámaras
+                          domo</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-camaras-ptz-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/ptz/">Cámaras
+                          PTZ</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-camaras-de-ojo-de-pez-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/fish-eye/">Cámaras
+                          de ojo de pez</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-camaras-de-seguridad-especiales-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/especiales/">Cámaras
+                          de seguridad especiales</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-nvrs-y-dvrs-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/nvr-y-dvr/">NVRs
+                          y DVRs</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-camaras-de-vigilancia-equipos-de-videovigilancia-link"
+                          href="https://www.desitec.com.mx/catalogo/camara-de-vigilancia/accesorios-de-video-vigilancia/">Equipos
+                          de videovigilancia</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Telecomunicaciones. -->
+                <section id="store-telecomunicaciones-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-telecomunicaciones-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/">Cableado
+                          estructurado</a>
+                        <button id="store-telecomunicaciones-cableado-estructurado-toggle" type="button"
+                          data-menu-toggle aria-haspopup="true" data-level="2"
+                          aria-controls="store-telecomunicaciones-cableado-estructurado-panel" aria-expanded="false"
+                          aria-label="Desplegar Cableado estructurado" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-fibra-optica-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-de-fibra-optica/">Fibra
+                          óptica</a>
+                        <button id="store-telecomunicaciones-fibra-optica-toggle" type="button" data-menu-toggle
+                          aria-haspopup="true" data-level="2"
+                          aria-controls="store-telecomunicaciones-fibra-optica-panel" aria-expanded="false"
+                          aria-label="Desplegar Fibra óptica" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-activos-de-red-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/equipo-activos-de-red/">Equipos
+                          activos de red</a>
+                        <button id="store-telecomunicaciones-equipos-activos-de-red-toggle" type="button"
+                          data-menu-toggle aria-haspopup="true" data-level="2"
+                          aria-controls="store-telecomunicaciones-equipos-activos-de-red-panel" aria-expanded="false"
+                          aria-label="Desplegar Equipos activos de red" class="dt-menu-toggle">
+                          <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-racks-y-gabinetes-de-red-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/racks-y-gabinetes/">Racks
+                          y gabinetes de red</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-pdu-para-racks-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/pdu-para-racks/">PDU
+                          para
+                          racks</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-charolas-para-cableado-de-red-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/charolas-electricas/">Charolas
+                          para cableado de red</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-torres-y-mastiles-de-telecomunicaciones-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/torres-y-mastiles-de-telecomunicaciones/">Torres
+                          y mastiles de telecomunicaciones</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-inalambricos-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/red-inalambrica/">Equipos
+                          inalámbricos</a>
+                        <!-- <button id="store-telecomunicaciones-equipos-inalambricos-toggle"
+  type="button" data-menu-toggle aria-haspopup="true" data-level="2"
+  aria-controls="store-telecomunicaciones-equipos-inalambricos-panel"
+  aria-expanded="false" aria-label="Desplegar Equipos inalámbricos"
+  class="dt-menu-toggle">
+  <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  aria-hidden="true">
+  <path d="M6 4l4 4-4 4" stroke-linecap="round"
+  stroke-linejoin="round" />
+  </svg>
+  </button> -->
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-de-videoconferencia-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/videoconferencia/">Equipos
+                          de videoconferencia</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Cableado estructurado. -->
+                <section id="store-telecomunicaciones-cableado-estructurado-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-telecomunicaciones-cableado-estructurado-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-patch-cords-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/patch-cords/">Patch
+                          cords</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-patch-panels-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/patch-panel/">Patch
+                          panels</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-bobinas-de-cable-de-red-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/bobinas-de-cable/">Bobinas
+                          de cable de red</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-herramientas-de-cableado-estructurado-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/herramientas-para-cableado-estructurado/">Herramientas
+                          de cableado estructurado</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-cajas-de-montaje-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/cajas-de-montaje/">Cajas
+                          de montaje</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-cableado-estructurado-faceplates-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-para-cableado/faceplate/">Faceplates</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Fibra óptica. -->
+                <section id="store-telecomunicaciones-fibra-optica-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-telecomunicaciones-fibra-optica-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-fibra-optica-cables-de-fibra-optica-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-de-fibra-optica/cables-de-fibra-optica/">Cables
+                          de fibra óptica</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-fibra-optica-conectores-de-fibra-optica-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-de-fibra-optica/conectores-para-fibra-optica/">Conectores
+                          de fibra óptica</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-fibra-optica-jumpers-y-pigtails-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-de-fibra-optica/jumpers-y-pigtails-de-fibra-optica/">Jumpers
+                          y pigtails</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-fibra-optica-distribuidores-opticos-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-de-fibra-optica/distribuidores-opticos/">Distribuidores
+                          ópticos</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-fibra-optica-herramientas-de-fibra-optica-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/materiales-de-fibra-optica/herramientas-para-fibra-optica/">Herramientas
+                          de fibra óptica</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Equipos activos de red. -->
+                <section id="store-telecomunicaciones-equipos-activos-de-red-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-telecomunicaciones-equipos-activos-de-red-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-activos-de-red-switches-de-red-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/equipo-activos-de-red/switch-de-red/">Switches
+                          de red</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-activos-de-red-switches-poe-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/equipo-activos-de-red/switches-poe/">Switches
+                          PoE</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-activos-de-red-transceptores-de-fibra-optica-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/equipo-activos-de-red/transceptores-de-fibra-optica/">Transceptores
+                          de fibra óptica</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 3: Equipos inalámbricos. -->
+                <section id="store-telecomunicaciones-equipos-inalambricos-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-telecomunicaciones-equipos-inalambricos-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-inalambricos-access-point-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/red-inalambrica/puntos-de-acceso/">Access
+                          point</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <section id="store-telecomunicaciones-equipos-de-videoconferencia-panel" hidden data-menu-column="3"
+                  aria-labelledby="store-telecomunicaciones-equipos-de-videoconferencia-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="3" class="dt-menu-branch">
+                        <a id="store-telecomunicaciones-equipos-de-videoconferencia-monitores-y-pantallas-link"
+                          href="https://www.desitec.com.mx/catalogo/distribuidor-de-equipos-de-telecomunicacion/videoconferencia/monitores-y-pantallas/">Monitores
+                          y pantallas</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+
+                <!-- Columna 2: Equipos de puesta a tierra. -->
+                <section id="store-equipos-de-puesta-a-tierra-panel" hidden data-menu-column="2"
+                  aria-labelledby="store-equipos-de-puesta-a-tierra-link" class="dt-menu-column">
+                  <ul role="menu" class="dt-menu-sublist">
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-de-puesta-a-tierra-materiales-para-tierreas-fisicas-link"
+                          href="https://www.desitec.com.mx/catalogo/tierra-fisica/materiales-para-tierra-fisica/">Materiales
+                          para tierreas físicas</a>
+                      </div>
+                    </li>
+                    <li>
+                      <div data-menu-row="2" class="dt-menu-branch">
+                        <a id="store-equipos-de-puesta-a-tierra-kits-de-tierra-fisica-y-pararrayos-link"
+                          href="https://www.desitec.com.mx/catalogo/tierra-fisica/kits-de-tierra-fisica-y-pararrayos/">Kits
+                          de tierra física y pararrayos</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </li>
+          <li data-menu-row="0">
+            <a class="dt-menu-link" href="https://www.desitec.com.mx/nosotros/">
+              Nosotros
+            </a>
+          </li>
+          <li data-menu-row="0">
+            <a class="dt-menu-link" href="https://www.desitec.com.mx/casos-de-exito/">
+              Casos de éxito
+            </a>
+          </li>
+          <li data-menu-row="0">
+            <a class="dt-menu-link" href="https://www.desitec.com.mx/contacto/">
+              Contacto
+            </a>
+          </li>
+          <li data-menu-row="0">
+            <a class="dt-menu-link" href="https://www.desitec.com.mx/blog/">
+              Blog
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+</body>
+
+</html>

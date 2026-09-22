@@ -1,0 +1,611 @@
+/* ============================================================
+   Menú completo Desitec — CSS 100 % encapsulado (sin Tailwind).
+   Estilos, tokens y reset viven SOLO bajo #desitec-mega-menu.
+   No afecta a Elementor/WordPress ni define reglas globales.
+   salvo la excepción documentada: body:has(...) al final de
+   la sección móvil (bloqueo de scroll).
+   ============================================================ */
+
+/* ─── Tokens de color ───────────────────────────────────────── */
+#desitec-mega-menu {
+  --dt-surface: #f2f2f7;
+  --dt-content: #333336;
+  --dt-accent: #ba5020;
+  --dt-border: #d2d2d7;
+  --dt-input: #ffffff;
+
+  font-family: "Archivo", sans-serif;
+  color: var(--dt-content);
+  position: relative;
+  z-index: 50;
+  background-color: var(--dt-surface);
+}
+
+/* Tema oscuro automático según el sistema operativo. */
+@media (prefers-color-scheme: dark) {
+  #desitec-mega-menu {
+    --dt-surface: #1c1c1e;
+    --dt-content: #e5e5e7;
+    --dt-accent: #ee7443;
+    --dt-border: #48484a;
+    --dt-input: #2c2c2e;
+  }
+}
+
+/* ─── Reset base encapsulado ───────────────────────────────────
+   Sustituye al preflight de Tailwind sin usar selectores
+   globales (*, html, body, :root). Solo aplica dentro del menú. */
+#desitec-mega-menu,
+#desitec-mega-menu :where(a, button, input, select, optgroup, textarea, label, form, nav,
+  svg, img, ul, ol, li, div, section, span, h1, h2, h3, h4, h5, h6, p) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+#desitec-mega-menu a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+#desitec-mega-menu h1,
+#desitec-mega-menu h2,
+#desitec-mega-menu h3,
+#desitec-mega-menu h4,
+#desitec-mega-menu h5,
+#desitec-mega-menu h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+#desitec-mega-menu ol,
+#desitec-mega-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#desitec-mega-menu button,
+#desitec-mega-menu input,
+#desitec-mega-menu select,
+#desitec-mega-menu optgroup,
+#desitec-mega-menu textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+#desitec-mega-menu button,
+#desitec-mega-menu input:where([type="button"], [type="reset"], [type="submit"]) {
+  appearance: button;
+  background-color: transparent;
+  background-image: none;
+}
+
+#desitec-mega-menu button {
+  text-transform: none;
+  cursor: pointer;
+}
+
+#desitec-mega-menu img,
+#desitec-mega-menu svg {
+  display: block;
+  vertical-align: middle;
+}
+
+#desitec-mega-menu img {
+  max-width: 100%;
+  height: auto;
+}
+
+#desitec-mega-menu [hidden] {
+  display: none !important;
+}
+
+/* ─── Estados e interacción base ─────────────────────────────── */
+#desitec-mega-menu a:hover,
+#desitec-mega-menu button:hover {
+  color: var(--dt-accent);
+}
+
+#desitec-mega-menu :focus-visible {
+  outline: 2px solid var(--dt-accent);
+  outline-offset: 4px;
+}
+
+#desitec-mega-menu a[aria-current="page"] {
+  color: var(--dt-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#desitec-mega-menu #site-search {
+  background-color: var(--dt-input);
+  border: 1px solid var(--dt-border);
+}
+
+#desitec-mega-menu .is-hidden {
+  display: none !important;
+}
+
+#desitec-mega-menu #mobile-close.is-open {
+  display: inline-flex !important;
+}
+
+/* ─── Layout del componente ──────────────────────────────────── */
+#desitec-mega-menu .dt-menu-nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#desitec-mega-menu .dt-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: 0.5rem;
+}
+
+#desitec-mega-menu .dt-menu-region {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#desitec-mega-menu .dt-menu-brand {
+  flex-shrink: 0;
+}
+
+#desitec-mega-menu .dt-menu-brand-img {
+  width: 12.5rem;
+}
+
+#desitec-mega-menu .dt-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+#desitec-mega-menu .dt-menu-search {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#desitec-mega-menu .dt-menu-search-input {
+  width: 10rem;
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+}
+
+#desitec-mega-menu .dt-menu-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+#desitec-mega-menu .dt-menu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  transition: transform 100ms linear;
+}
+
+#desitec-mega-menu .dt-menu-icon-btn:active {
+  transform: scale(0.95);
+}
+
+#desitec-mega-menu .dt-menu-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  text-align: left;
+}
+
+#desitec-mega-menu #nav-links > li[data-menu-row="0"] > a.dt-menu-link {
+  width: 100%;
+}
+
+/* Enlaces del menú principal: ocultos en móvil, fila en escritorio. */
+#desitec-mega-menu .dt-menu-links {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#desitec-mega-menu .dt-menu-links.is-open {
+  display: flex;
+}
+
+/* ─── Paneles (mega-menú) ────────────────────────────────────── */
+#desitec-mega-menu .dt-menu-panel {
+  background-color: var(--dt-surface);
+}
+
+#desitec-mega-menu .dt-menu-panel[data-open="true"] {
+  background-color: var(--dt-surface);
+}
+
+#desitec-mega-menu .dt-menu-panel [role="menu"] {
+  padding: 10px;
+}
+
+#desitec-mega-menu .dt-menu-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 2rem;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+#desitec-mega-menu .dt-menu-column {
+  min-width: 0;
+}
+
+/* ─── Fila de rama con enlace + chevron ──────────────────────── */
+#desitec-mega-menu .dt-menu-branch {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#desitec-mega-menu .dt-menu-branch--top {
+  align-items: center;
+  gap: 0.25rem;
+}
+
+#desitec-mega-menu .dt-menu-branch[data-active="true"] > a {
+  color: var(--dt-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#desitec-mega-menu .dt-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  border-radius: 0.125rem;
+  flex-shrink: 0;
+}
+
+#desitec-mega-menu .dt-menu-toggle[aria-expanded="true"] {
+  color: var(--dt-accent);
+}
+
+#desitec-mega-menu .dt-menu-toggle[aria-expanded="true"] .dt-menu-chevron {
+  transform: rotate(90deg);
+}
+
+#desitec-mega-menu .dt-menu-chevron {
+  transition: transform 200ms;
+  width: 16px;
+  height: 16px;
+}
+
+/* ─── Listas de categorías y subcategorías ───────────────────── */
+#desitec-mega-menu .dt-menu-sublist {
+  display: grid;
+  gap: 0.25rem;
+}
+
+#desitec-mega-menu .dt-menu-sublist a {
+  display: block;
+  padding-block: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+#desitec-mega-menu .dt-menu-catlist {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#desitec-mega-menu .dt-menu-catlist a {
+  display: block;
+  padding-block: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#desitec-mega-menu .dt-menu-catlist .dt-menu-catlabel {
+  display: block;
+  padding-block: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: default;
+}
+
+/* ─── Escritorio (>=1024px) ──────────────────────────────────── */
+@media (min-width: 1024px) {
+  #desitec-mega-menu .dt-menu-nav {
+    padding-inline: 16rem;
+  }
+
+  #desitec-mega-menu .dt-menu-region {
+    padding-block: 0.5rem;
+  }
+
+  #desitec-mega-menu .dt-menu-actions {
+    gap: 2.5rem;
+  }
+
+  #desitec-mega-menu .dt-menu-search-input {
+    width: 25rem;
+  }
+
+  #desitec-mega-menu .dt-menu-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  #desitec-mega-menu #nav-links > li[data-menu-row="0"] > a.dt-menu-link {
+    width: auto;
+  }
+
+  #desitec-mega-menu .dt-menu-mobile-only {
+    display: none !important;
+  }
+
+  /* Posicionamiento del mega-menú desplegable. */
+  #desitec-mega-menu .dt-menu-panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    border-bottom: 1px solid var(--dt-border);
+  }
+
+  #desitec-mega-menu .dt-menu-panel-grid {
+    padding-block: 0;
+    min-height: 380px;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  #desitec-mega-menu [data-menu-column="1"] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #desitec-mega-menu [data-menu-column="2"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #desitec-mega-menu [data-menu-column="3"] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* ─── Móvil (<=1023px): navegación por vistas ────────────────── */
+@media (max-width: 1023px) {
+  #desitec-mega-menu[data-mobile-open="true"] {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow-y: auto;
+    background: var(--dt-surface);
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] nav {
+    min-height: 100dvh;
+    max-width: none;
+    gap: 0;
+    padding: 0 22px 32px;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] nav > .dt-menu-header:first-child {
+    min-height: 52px;
+    padding: 4px 0;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-brand,
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions form,
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions > a,
+  #desitec-mega-menu[data-mobile-open="true"] #mobile-toggle {
+    display: none !important;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions {
+    margin-left: auto;
+  }
+
+  #desitec-mega-menu #mobile-back:not([hidden]) {
+    display: inline-flex;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] #menu-region {
+    width: 100%;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] #nav-links {
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Vista raíz: Nosotros / Servicios / Tienda / Contacto / ... */
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] {
+    display: block;
+    width: 100%;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-panel {
+    display: none !important;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > a.dt-menu-link,
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top > a.dt-menu-link {
+    min-height: 0;
+    width: 100%;
+    padding: 7px 0;
+    justify-content: flex-start;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.22;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top {
+    width: 100%;
+    align-items: center;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top > a.dt-menu-link {
+    flex: 1 1 auto;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top > .dt-menu-toggle {
+    width: 34px;
+    height: 34px;
+    color: inherit;
+  }
+
+  /* En vistas internas, solo permanece el li raíz activo. */
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"] > #nav-links > li[data-menu-row="0"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"] > #nav-links > li[data-menu-row="0"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"] > #nav-links > li[data-menu-row="0"] {
+    display: none;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"] > #nav-links > li[data-menu-row="0"][data-active="true"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"] > #nav-links > li[data-menu-row="0"][data-active="true"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"] > #nav-links > li[data-menu-row="0"][data-active="true"] {
+    display: block;
+    width: 100%;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"] > #nav-links > li[data-menu-row="0"][data-active="true"] > .dt-menu-branch--top,
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"] > #nav-links > li[data-menu-row="0"][data-active="true"] > .dt-menu-branch--top,
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"] > #nav-links > li[data-menu-row="0"][data-active="true"] > .dt-menu-branch--top {
+    display: none !important;
+  }
+
+  /* El mega-menú pasa a ser contenedor de vistas. */
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel {
+    position: static;
+    width: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel > div {
+    display: block;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  /* Todas las columnas ocultas por defecto; cada profundidad habilita la suya. */
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel [data-menu-column] {
+    display: none;
+    width: 100%;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"] .dt-menu-panel [data-menu-column="1"] {
+    display: block;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"] .dt-menu-panel [data-menu-column="2"]:not([hidden]) {
+    display: block;
+  }
+
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"] .dt-menu-panel [data-menu-column="3"]:not([hidden]) {
+    display: block;
+  }
+
+  /* En móvil cada lista se ve como una página. */
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel [role="menu"] {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-branch {
+    width: 100%;
+    align-items: center;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-branch > a {
+    flex: 1 1 auto;
+    padding: 7px 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.22;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-toggle {
+    width: 34px;
+    height: 34px;
+    color: inherit;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-toggle[aria-expanded="true"] .dt-menu-chevron {
+    transform: none;
+  }
+
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-branch[data-active="true"] > a {
+    color: var(--dt-content);
+    text-decoration: none;
+  }
+
+  /* Enlaces terminales de niveles 2/3 ligeramente menores. */
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"] .dt-menu-panel .dt-menu-branch > a,
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"] .dt-menu-panel .dt-menu-branch > a {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  /* Excepción documentada: bloqueo del scroll del body detrás del menú móvil.
+     Apunta al body por necesidad (es quien hace scroll); solo se activa cuando
+     el menú Desitec está abierto en móvil. */
+  body:has(#desitec-mega-menu[data-mobile-open="true"]) {
+    overflow: hidden;
+  }
+}
+
+/* ─── Búsqueda desde 640px ───────────────────────────────────── */
+@media (min-width: 640px) {
+  #desitec-mega-menu .dt-menu-search {
+    display: flex;
+  }
+
+  #desitec-mega-menu .dt-menu-panel-grid {
+    padding-block: 1.5rem;
+  }
+}
