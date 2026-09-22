@@ -23,14 +23,16 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-case "${SOURCE}" in
+SOURCE_LC="$(printf '%s' "${SOURCE}" | tr '[:upper:]' '[:lower:]')"
+case "${SOURCE_LC}" in
     *'/proyectos/desitec/menu') ;;
     *) echo "ERROR: fuente inesperada: ${SOURCE}" >&2; exit 1 ;;
 esac
 
 DEST="$(cd "${SOURCE}/.." && pwd)/menuFinal"
-case "${DEST}" in
-    *'/Proyectos/Desitec/menuFinal'|*'/proyectos/desitec/menuFinal') ;;
+DEST_LC="$(printf '%s' "${DEST}" | tr '[:upper:]' '[:lower:]')"
+case "${DEST_LC}" in
+    *'/proyectos/desitec/menufinal') ;;
     *) echo "ERROR: destino inesperado: ${DEST}" >&2; exit 1 ;;
 esac
 
