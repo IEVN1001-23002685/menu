@@ -193,7 +193,7 @@ writeFileSync(
 /**
  * Plugin Name: Menú Desitec
  * Description: Menú completo de navegación Desitec.
- * Version: 1.0.6
+ * Version: 1.0.9
  * Author: Saul Guerra
  */
 
@@ -275,7 +275,7 @@ function desitec_mega_menu_missing_dist_notice()
     }
 
     printf(
-        '<div class="notice notice-warning"><p><strong>Menú Desitec:</strong> faltan los archivos compilados (%s). Ejecuta <code>npm run build</code> en la fuente del plugin.</p></div>',
+        '<div class="notice notice-warning"><p><strong>Menú Desitec:</strong> faltan los archivos compilados (%s). Regenera el plugin desde la fuente del repositorio con <code>npm run build:wp</code>.</p></div>',
         esc_html(implode(', ', $missing))
     );
 }
@@ -408,6 +408,20 @@ if (ZIP) {
 
   rmSync(wpDir, { recursive: true, force: true })
   cpSync(DEST, wpDir, { recursive: true })
+
+  // Zip slim: eliminar archivos de build que no se usan en producción.
+  const slim = [
+    'package.json',
+    'package-lock.json',
+    'vite.config.js',
+    'src/app.js',
+    'src/main.js',
+    'src/style.css',
+  ]
+  for (const f of slim) {
+    rmSync(join(wpDir, f), { recursive: false, force: true })
+  }
+  console.log(`Zip slim: eliminados ${slim.join(', ')} del plugin empaquetado.`)
 
   if (process.platform === 'win32') {
     const ps = [

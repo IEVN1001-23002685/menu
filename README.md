@@ -59,8 +59,10 @@ El build emite en `dist/`:
 
 ```bash
 npm run build:wp           # genera el plugin WordPress en ../desitec-mega-menu/
-npm run build:wp -- --zip  # además empaqueta .build/desitec-mega-menu.zip
+npm run build:zip          # además empaqueta .build/desitec-mega-menu.zip
 ```
+
+> `npm run build:wp -- --zip` dispara `Unknown cli flag` según cómo npm/PowerShell pasa argumentos; por eso el zip tiene su propia tarea `build:zip`. Internamente el script sigue aceptando el flag directo: `node scripts/build-plugin.mjs --zip`.
 
 `npm run build:wp` ejecuta `scripts/build-plugin.mjs`, que genera la carpeta `desitec-mega-menu/`, un plugin WordPress listo con esta estructura:
 
@@ -79,7 +81,7 @@ desitec-mega-menu/
 - **Cache-busting automático**: la versión de los assets usa `filemtime()` de `dist/`; cada build invalida la caché sin editar el PHP.
 - **Guardias**: si `dist/` falta, no se encolan assets y se muestra un aviso en el admin; el shortcode evita renders duplicados.
 - El template hereda las referencias `#demo-*` ya comentadas en la fuente (ocultas del menú).
-- `--zip` empaqueta `.build/desitec-mega-menu.zip`, cuyo interior trae la carpeta `desitec-mega-menu/`.
+- `build:zip` empaqueta `.build/desitec-mega-menu.zip` en versión **slim** (solo runtime: `desitec-mega-menu.php`, `templates/menu.php`, `dist/` y `src/assets/` logo; sin `package.json`, `vite.config.js`, `src/*.js` ni `style.css`).
 - **Carrito WooCommerce**: si WooCommerce está activo, el icono del carrito muestra el contador real y el mini-carrito servido (`woocommerce_mini_cart()`); se enqueue `wc-cart-fragments` y se registran fragmentos propios (`a.dt-menu-cart-link`, `div.dt-menu-cart-content`) sin tocar los del tema. Sin WooCommerce el carrito cae a estado vacío. En dev/plugin la simulación usa `?cart=N`.
 
 ## Notas de migración
