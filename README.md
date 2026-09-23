@@ -53,6 +53,8 @@ El build emite en `dist/`:
 - `menu.js` — lógica compilada.
 - `index.html` y los assets referenciados.
 
+> Para revisar el highlight de un ítem de la primera fila usa `?page=slug` (p. ej. `?page=nosotros`, `?page=casos-de-exito`); funciona en desarrollo y también dentro del plugin de WordPress.
+
 ## Plugin WordPress (`menuFinal/`)
 
 ```bash

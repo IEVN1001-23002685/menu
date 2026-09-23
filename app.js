@@ -100,7 +100,7 @@
 
             button
                 .closest("[data-menu-row]")
-                ?.removeAttribute("data-active");
+                ?.removeAttribute("aria-current");
 
             active[index] = null;
 
@@ -133,7 +133,7 @@
 
         button
             .closest("[data-menu-row]")
-            ?.setAttribute("data-active", "true");
+            ?.setAttribute("aria-current", "true");
 
         if (menuLive) {
             const label = button.getAttribute("aria-label") || button.textContent;
@@ -520,5 +520,14 @@
         if (anchor.href === currentUrl || (anchor.href !== location.origin + "/" && currentUrl.startsWith(anchor.href))) {
             anchor.setAttribute("aria-current", "page");
         }
+    }
+
+    const simPage = new URLSearchParams(location.search).get("page");
+    if (simPage) {
+        const slug = (simPage.startsWith("/") ? simPage : "/" + simPage).replace(/\/$/, "");
+        const items = document.querySelectorAll("#nav-links li[data-menu-row='0'] a.dt-menu-link");
+        items.forEach((a) => a.removeAttribute("aria-current"));
+        const hit = [...items].find((a) => new URL(a.href).pathname.replace(/\/$/, "") === slug);
+        hit?.setAttribute("aria-current", "page");
     }
 })();
