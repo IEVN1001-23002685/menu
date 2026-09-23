@@ -33,14 +33,16 @@
 
   /* Detalles del producto del carrito: token claro fijo (#d2d2d7) en modo oscuro. */
   #desitec-mega-menu .dt-menu-cart-dropdown .woocommerce-mini-cart-item a,
+  #desitec-mega-menu .dt-menu-cart-dropdown .mini_cart_item a,
   #desitec-mega-menu .dt-menu-cart-dropdown .quantity,
   #desitec-mega-menu .dt-menu-cart-dropdown .remove {
-    color: #d2d2d7;
-    opacity: 1;
+    color: #d2d2d7 !important;
+    opacity: 1 !important;
   }
 
-  #desitec-mega-menu .dt-menu-cart-dropdown .woocommerce-mini-cart-item a:hover {
-    color: var(--dt-accent);
+  #desitec-mega-menu .dt-menu-cart-dropdown .woocommerce-mini-cart-item a:hover,
+  #desitec-mega-menu .dt-menu-cart-dropdown .mini_cart_item a:hover {
+    color: var(--dt-accent) !important;
   }
 }
 
@@ -140,8 +142,8 @@
   text-underline-offset: 4px;
 }
 
-#desitec-mega-menu li[data-menu-row="0"]:hover > a,
-#desitec-mega-menu li[data-menu-row="0"]:hover > .dt-menu-branch--top > a {
+#desitec-mega-menu li[data-menu-row="0"]:hover>a,
+#desitec-mega-menu li[data-menu-row="0"]:hover>.dt-menu-branch--top>a {
   color: var(--dt-accent);
   font-weight: 600;
   text-decoration: underline;
@@ -265,7 +267,7 @@
 #desitec-mega-menu .dt-menu-cart-dropdown {
   display: none;
   position: absolute;
-  top: calc(100% + 0.5rem);
+  top: calc(100% - 0.01rem);
   right: 0;
   z-index: 30;
   width: 22rem;
@@ -365,7 +367,7 @@
   text-align: left;
 }
 
-#desitec-mega-menu #nav-links > li[data-menu-row="0"] > a.dt-menu-link {
+#desitec-mega-menu #nav-links>li[data-menu-row="0"]>a.dt-menu-link {
   width: 100%;
 }
 
@@ -420,14 +422,14 @@
   gap: 0.25rem;
 }
 
-#desitec-mega-menu .dt-menu-branch[aria-current="true"] > a {
+#desitec-mega-menu .dt-menu-branch[aria-current="true"]>a {
   color: var(--dt-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-#desitec-mega-menu .dt-menu-panel li:hover > a,
-#desitec-mega-menu .dt-menu-panel li:hover > .dt-menu-branch > a {
+#desitec-mega-menu .dt-menu-panel li:hover>a,
+#desitec-mega-menu .dt-menu-panel li:hover>.dt-menu-branch>a {
   color: var(--dt-accent);
   font-weight: 600;
   text-decoration: underline;
@@ -520,7 +522,7 @@
     gap: 1.5rem;
   }
 
-  #desitec-mega-menu #nav-links > li[data-menu-row="0"] > a.dt-menu-link {
+  #desitec-mega-menu #nav-links>li[data-menu-row="0"]>a.dt-menu-link {
     width: auto;
   }
 
@@ -580,15 +582,15 @@
     padding: 0 22px 32px;
   }
 
-  #desitec-mega-menu[data-mobile-open="true"] nav > .dt-menu-header:first-child {
+  #desitec-mega-menu[data-mobile-open="true"] nav>.dt-menu-header:first-child {
     min-height: 52px;
     padding: 4px 0;
   }
 
   #desitec-mega-menu[data-mobile-open="true"] .dt-menu-brand,
   #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions form,
-  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions > a,
-  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions > .dt-menu-cart,
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions>a,
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-actions>.dt-menu-cart,
   #desitec-mega-menu[data-mobile-open="true"] #mobile-toggle {
     display: none !important;
   }
@@ -612,17 +614,17 @@
   }
 
   /* Vista raíz: Nosotros / Servicios / Tienda / Contacto / ... */
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] {
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"] {
     display: block;
     width: 100%;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-panel {
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"]>.dt-menu-panel {
     display: none !important;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > a.dt-menu-link,
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top > a.dt-menu-link {
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"]>a.dt-menu-link,
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"]>.dt-menu-branch--top>a.dt-menu-link {
     min-height: 0;
     width: 100%;
     padding: 7px 0;
@@ -632,38 +634,38 @@
     line-height: 1.22;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top {
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"]>.dt-menu-branch--top {
     width: 100%;
     align-items: center;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top > a.dt-menu-link {
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"]>.dt-menu-branch--top>a.dt-menu-link {
     flex: 1 1 auto;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="0"] > #nav-links > li[data-menu-row="0"] > .dt-menu-branch--top > .dt-menu-toggle {
+  #desitec-mega-menu #menu-region[data-mobile-depth="0"]>#nav-links>li[data-menu-row="0"]>.dt-menu-branch--top>.dt-menu-toggle {
     width: 34px;
     height: 34px;
     color: inherit;
   }
 
   /* En vistas internas, solo permanece el li raíz activo. */
-  #desitec-mega-menu #menu-region[data-mobile-depth="1"] > #nav-links > li[data-menu-row="0"],
-  #desitec-mega-menu #menu-region[data-mobile-depth="2"] > #nav-links > li[data-menu-row="0"],
-  #desitec-mega-menu #menu-region[data-mobile-depth="3"] > #nav-links > li[data-menu-row="0"] {
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"]>#nav-links>li[data-menu-row="0"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"]>#nav-links>li[data-menu-row="0"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"]>#nav-links>li[data-menu-row="0"] {
     display: none;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="1"] > #nav-links > li[data-menu-row="0"][aria-current="true"],
-  #desitec-mega-menu #menu-region[data-mobile-depth="2"] > #nav-links > li[data-menu-row="0"][aria-current="true"],
-  #desitec-mega-menu #menu-region[data-mobile-depth="3"] > #nav-links > li[data-menu-row="0"][aria-current="true"] {
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"]>#nav-links>li[data-menu-row="0"][aria-current="true"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"]>#nav-links>li[data-menu-row="0"][aria-current="true"],
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"]>#nav-links>li[data-menu-row="0"][aria-current="true"] {
     display: block;
     width: 100%;
   }
 
-  #desitec-mega-menu #menu-region[data-mobile-depth="1"] > #nav-links > li[data-menu-row="0"][aria-current="true"] > .dt-menu-branch--top,
-  #desitec-mega-menu #menu-region[data-mobile-depth="2"] > #nav-links > li[data-menu-row="0"][aria-current="true"] > .dt-menu-branch--top,
-  #desitec-mega-menu #menu-region[data-mobile-depth="3"] > #nav-links > li[data-menu-row="0"][aria-current="true"] > .dt-menu-branch--top {
+  #desitec-mega-menu #menu-region[data-mobile-depth="1"]>#nav-links>li[data-menu-row="0"][aria-current="true"]>.dt-menu-branch--top,
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"]>#nav-links>li[data-menu-row="0"][aria-current="true"]>.dt-menu-branch--top,
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"]>#nav-links>li[data-menu-row="0"][aria-current="true"]>.dt-menu-branch--top {
     display: none !important;
   }
 
@@ -675,7 +677,7 @@
     background: transparent;
   }
 
-  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel > div {
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel>div {
     display: block;
     min-height: 0;
     width: 100%;
@@ -714,7 +716,7 @@
     align-items: center;
   }
 
-  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-branch > a {
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-branch>a {
     flex: 1 1 auto;
     padding: 7px 0;
     font-size: 20px;
@@ -732,14 +734,14 @@
     transform: none;
   }
 
-  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-branch[aria-current="true"] > a {
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-branch[aria-current="true"]>a {
     color: var(--dt-content);
     text-decoration: none;
   }
 
   /* Enlaces terminales de niveles 2/3 ligeramente menores. */
-  #desitec-mega-menu #menu-region[data-mobile-depth="2"] .dt-menu-panel .dt-menu-branch > a,
-  #desitec-mega-menu #menu-region[data-mobile-depth="3"] .dt-menu-panel .dt-menu-branch > a {
+  #desitec-mega-menu #menu-region[data-mobile-depth="2"] .dt-menu-panel .dt-menu-branch>a,
+  #desitec-mega-menu #menu-region[data-mobile-depth="3"] .dt-menu-panel .dt-menu-branch>a {
     font-size: 17px;
     font-weight: 500;
   }
