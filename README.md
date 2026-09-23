@@ -28,6 +28,8 @@ menu/
 ├── vite.config.ts       # Configuración de build
 ├── package.json
 ├── package-lock.json
+├── scripts/
+│   └── build-plugin.mjs   # Workflow: genera el plugin WordPress (menuFinal/)
 └── .gitignore
 ```
 
@@ -35,8 +37,7 @@ menu/
 
 - Node.js 20+ o superior.
 
-> En WSL sin `node` nativo, usa el `node.exe` de Windows y ejecuta Vite directo:
-> `node.exe node_modules/vite/bin/vite.js build`
+> El workflow `build:wp` funciona igual en **Windows nativo, WSL y Unix** (solo requiere `node` y `npm`). En WSL sin `node` nativo, el script usa automáticamente el `node.exe` de Windows.
 
 ## Puesta en marcha
 
@@ -52,11 +53,38 @@ El build emite en `dist/`:
 - `menu.js` — lógica compilada.
 - `index.html` y los assets referenciados.
 
+## Plugin WordPress (`menuFinal/`)
+
+```bash
+npm run build:wp           # genera el plugin WordPress en ../menuFinal/
+npm run build:wp -- --zip  # además empaqueta .build/desitec-mega-menu.zip
+```
+
+`npm run build:wp` ejecuta `scripts/build-plugin.mjs`, que genera la carpeta `menuFinal/`, un plugin WordPress listo con esta estructura:
+
+```
+menuFinal/
+├── desitec-mega-menu.php   # Bootstrap: enqueue de assets + shortcode [desitec_menu]
+├── templates/menu.php      # Marcado del menú extraído de index.html
+├── dist/                   # menu.css + menu.js (build de Vite)
+├── src/                    # fuentes del menú + logo
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+- **Orquestación intacta**: los assets se encolan en todo el frontend y el menú se renderiza vía shortcode `[desitec_menu]`.
+- **Cache-busting automático**: la versión de los assets usa `filemtime()` de `dist/`; cada build invalida la caché sin editar el PHP.
+- **Guardias**: si `dist/` falta, no se encolan assets y se muestra un aviso en el admin; el shortcode evita renders duplicados.
+- El template hereda las referencias `#demo-*` ya comentadas en la fuente (ocultas del menú).
+- `--zip` empaqueta `.build/desitec-mega-menu.zip`, cuyo interior trae la carpeta `desitec-mega-menu/`.
+
 ## Notas de migración
 
 - Nomenclatura de clases con prefijo `dt-menu-*` (estados: `is-open` / `is-hidden`).
 - Única excepción global en el CSS: `body:has(#desitec-mega-menu[data-mobile-open="true"])` para el bloqueo de scroll en móvil (documentada en `style.css`).
 - Se eliminaron las dependencias `tailwindcss` y `@tailwindcss/vite`; Vite queda como único build tool.
+- `scripts/build-plugin.mjs` es la fuente canónica de regeneración del plugin `menuFinal/` (no se edita a mano).
 
 ## Licencia
 
