@@ -30,6 +30,18 @@
     --dt-border: #48484a;
     --dt-input: #2c2c2e;
   }
+
+  /* Detalles del producto del carrito: token claro fijo (#d2d2d7) en modo oscuro. */
+  #desitec-mega-menu .dt-menu-cart-dropdown .woocommerce-mini-cart-item a,
+  #desitec-mega-menu .dt-menu-cart-dropdown .quantity,
+  #desitec-mega-menu .dt-menu-cart-dropdown .remove {
+    color: #d2d2d7;
+    opacity: 1;
+  }
+
+  #desitec-mega-menu .dt-menu-cart-dropdown .woocommerce-mini-cart-item a:hover {
+    color: var(--dt-accent);
+  }
 }
 
 /* ─── Reset base encapsulado ───────────────────────────────────
