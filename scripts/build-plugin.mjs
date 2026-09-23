@@ -183,7 +183,7 @@ writeFileSync(
 /**
  * Plugin Name: Menú Desitec
  * Description: Menú completo de navegación Desitec.
- * Version: 1.0.4
+ * Version: 1.0.6
  * Author: Saul Guerra
  */
 

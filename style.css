@@ -267,7 +267,7 @@
   align-items: start;
   gap: 2rem;
   width: 100%;
-  max-width: 64rem;
+  max-width: 68rem;
   margin-inline: auto;
 }
 
@@ -290,6 +290,14 @@
 
 #desitec-mega-menu .dt-menu-branch[aria-current="true"] > a {
   color: var(--dt-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#desitec-mega-menu .dt-menu-panel li:hover > a,
+#desitec-mega-menu .dt-menu-panel li:hover > .dt-menu-branch > a {
+  color: var(--dt-accent);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
