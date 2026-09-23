@@ -2,7 +2,7 @@
 /**
  * build-plugin.mjs
  *
- * Genera el plugin WordPress "Menú Desitec" (carpeta menuFinal/) a partir de la
+ * Genera el plugin WordPress "Menú Desitec" (carpeta desitec-mega-menu/) a partir de la
  * fuente Vite de este repositorio. La orquestación del plugin (enqueue en todo
  * el frontend, shortcode [desitec_menu], include del template) se mantiene
  * intacta; sólo se regeneran los artefactos y el bootstrap PHP.
@@ -10,7 +10,7 @@
  * Funciona en Windows nativo, WSL y Unix (solo requiere node/npm/vite).
  *
  * Uso:
- *   node scripts/build-plugin.mjs            # genera menuFinal/
+ *   node scripts/build-plugin.mjs            # genera desitec-mega-menu/
  *   node scripts/build-plugin.mjs --zip      # además genera .build/desitec-mega-menu.zip
  */
 
@@ -23,17 +23,17 @@ const ZIP = process.argv.includes('--zip')
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const SOURCE = resolve(SCRIPT_DIR, '..')
-const DEST = resolve(SOURCE, '..', 'menuFinal')
+const DEST = resolve(SOURCE, '..', 'desitec-mega-menu')
 
 // ---------------------------------------------------------------------------
-// Guards de seguridad (case-insensitive): nunca rm fuera de menuFinal
+// Guards de seguridad (case-insensitive): nunca rm fuera de desitec-mega-menu
 // ---------------------------------------------------------------------------
 if (basename(SOURCE).toLowerCase() !== 'menu') {
   console.error(`ERROR: fuente inesperada: ${SOURCE}`)
   process.exit(1)
 }
 
-if (basename(DEST).toLowerCase() !== 'menufinal') {
+if (basename(DEST).toLowerCase() !== 'desitec-mega-menu') {
   console.error(`ERROR: destino inesperado: ${DEST}`)
   process.exit(1)
 }

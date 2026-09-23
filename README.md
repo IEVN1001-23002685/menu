@@ -29,7 +29,7 @@ menu/
 ├── package.json
 ├── package-lock.json
 ├── scripts/
-│   └── build-plugin.mjs   # Workflow: genera el plugin WordPress (menuFinal/)
+│   └── build-plugin.mjs   # Workflow: genera el plugin WordPress (desitec-mega-menu/)
 └── .gitignore
 ```
 
@@ -55,17 +55,17 @@ El build emite en `dist/`:
 
 > Para revisar el highlight de un ítem de la primera fila usa `?page=slug` (p. ej. `?page=nosotros`, `?page=casos-de-exito`); funciona en desarrollo y también dentro del plugin de WordPress.
 
-## Plugin WordPress (`menuFinal/`)
+## Plugin WordPress (`desitec-mega-menu/`)
 
 ```bash
-npm run build:wp           # genera el plugin WordPress en ../menuFinal/
+npm run build:wp           # genera el plugin WordPress en ../desitec-mega-menu/
 npm run build:wp -- --zip  # además empaqueta .build/desitec-mega-menu.zip
 ```
 
-`npm run build:wp` ejecuta `scripts/build-plugin.mjs`, que genera la carpeta `menuFinal/`, un plugin WordPress listo con esta estructura:
+`npm run build:wp` ejecuta `scripts/build-plugin.mjs`, que genera la carpeta `desitec-mega-menu/`, un plugin WordPress listo con esta estructura:
 
 ```
-menuFinal/
+desitec-mega-menu/
 ├── desitec-mega-menu.php   # Bootstrap: enqueue de assets + shortcode [desitec_menu]
 ├── templates/menu.php      # Marcado del menú extraído de index.html
 ├── dist/                   # menu.css + menu.js (build de Vite)
@@ -86,7 +86,7 @@ menuFinal/
 - Nomenclatura de clases con prefijo `dt-menu-*` (estados: `is-open` / `is-hidden`).
 - Única excepción global en el CSS: `body:has(#desitec-mega-menu[data-mobile-open="true"])` para el bloqueo de scroll en móvil (documentada en `style.css`).
 - Se eliminaron las dependencias `tailwindcss` y `@tailwindcss/vite`; Vite queda como único build tool.
-- `scripts/build-plugin.mjs` es la fuente canónica de regeneración del plugin `menuFinal/` (no se edita a mano).
+- `scripts/build-plugin.mjs` es la fuente canónica de regeneración del plugin `desitec-mega-menu/` (no se edita a mano).
 
 ## Licencia
 
