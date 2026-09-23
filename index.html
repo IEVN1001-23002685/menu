@@ -37,12 +37,19 @@
               </svg>
             </button>
           </form>
-          <a href="/carrito/" aria-label="Bolsa de compras" class="dt-menu-icon-btn">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
-            </svg>
-          </a>
+          <div class="dt-menu-cart">
+            <a class="dt-menu-cart-link dt-menu-icon-btn" href="/carrito/" aria-label="Ver carrito de compras"
+              aria-haspopup="true" aria-expanded="false">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+              </svg>
+              <span class="dt-menu-cart-count" aria-hidden="true"><!-- @desitec-cart-count --></span>
+            </a>
+            <div class="dt-menu-cart-dropdown">
+              <div class="dt-menu-cart-content"><!-- @desitec-cart-content --></div>
+            </div>
+          </div>
           <button id="mobile-toggle" type="button" aria-controls="nav-links" aria-expanded="false"
             aria-label="Abrir navegación" class="dt-menu-icon-btn dt-menu-mobile-only">
             <svg class="dt-menu-hamburger" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"

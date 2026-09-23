@@ -389,6 +389,7 @@
 
         if (!header.contains(event.target)) {
             closeMenus();
+            setCartOpen(false);
             setMobile(false);
         }
     });
@@ -414,6 +415,11 @@
         }
 
         if (event.key !== "Escape") return;
+
+        if (cart?.dataset.cartOpen === "true") {
+            event.preventDefault();
+            setCartOpen(false);
+        }
 
         if (!desktop.matches) {
             if (mobileToggle.getAttribute("aria-expanded") !== "true") return;
@@ -529,5 +535,38 @@
         items.forEach((a) => a.removeAttribute("aria-current"));
         const hit = [...items].find((a) => new URL(a.href).pathname.replace(/\/$/, "") === slug);
         hit?.setAttribute("aria-current", "page");
+    }
+
+    // ─── Carrito: toggle en móvil + simulación de contador (?cart=N) ───
+    const cart = header.querySelector(".dt-menu-cart");
+    const setCartOpen = (open) => {
+        if (!cart) return;
+        cart.dataset.cartOpen = String(open);
+        cart.querySelector(".dt-menu-cart-link")?.setAttribute("aria-expanded", String(open));
+    };
+
+    if (cart) {
+        cart.addEventListener("click", (event) => {
+            if (!event.target.closest(".dt-menu-cart-link")) return;
+            if (desktop.matches) return;
+            event.preventDefault();
+            setCartOpen(cart.dataset.cartOpen !== "true");
+        });
+
+        const count = cart.querySelector(".dt-menu-cart-count");
+        if (count && count.textContent.trim() === "") {
+            count.textContent = "0";
+        }
+
+        const simCart = new URLSearchParams(location.search).get("cart");
+        if (simCart) {
+            const value = parseInt(simCart, 10);
+            count.textContent = String(Number.isNaN(value) || value < 0 ? 0 : value);
+        }
+
+        const content = cart.querySelector(".dt-menu-cart-content");
+        if (content && content.textContent.trim() === "") {
+            content.textContent = "No hay productos en el carrito.";
+        }
     }
 })();

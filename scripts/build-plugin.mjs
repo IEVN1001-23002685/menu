@@ -170,6 +170,16 @@ block = block.replace(
   `<?php echo esc_url(DESITEC_MEGA_MENU_URL . 'src/assets/Logotipo_Short_Desitec.png'); ?>`
 )
 
+// Marcadores del carrito WooCommerce -> render PHP en el template.
+block = block.replace(
+  '<!-- @desitec-cart-count -->',
+  `<?php echo esc_html(desitec_mega_menu_cart_count()); ?>`
+)
+block = block.replace(
+  '<!-- @desitec-cart-content -->',
+  `<?php desitec_mega_menu_cart_content(); ?>`
+)
+
 writeFileSync(join(DEST, 'templates', 'menu.php'), block)
 console.log('templates/menu.php generado.')
 
@@ -235,6 +245,10 @@ function desitec_mega_menu_assets()
         desitec_mega_menu_asset_version('dist/menu.js'),
         true
     );
+
+    if (class_exists('WooCommerce')) {
+        wp_enqueue_script('wc-cart-fragments');
+    }
 }
 
 add_action('wp_enqueue_scripts', 'desitec_mega_menu_assets');
@@ -267,6 +281,67 @@ function desitec_mega_menu_missing_dist_notice()
 }
 
 add_action('admin_notices', 'desitec_mega_menu_missing_dist_notice');
+
+/**
+ * Carrito WooCommerce dentro del menú (clases propias dt-menu-cart-*).
+ * Fallback a estado "vacío" si WooCommerce no está activo.
+ */
+function desitec_mega_menu_cart_count()
+{
+    if (!class_exists('WooCommerce') || !function_exists('WC') || !WC()->cart) {
+        return 0;
+    }
+
+    return WC()->cart->get_cart_contents_count();
+}
+
+function desitec_mega_menu_cart_content()
+{
+    if (!class_exists('WooCommerce')) {
+        echo '<p class="woocommerce-mini-cart__empty-message">El carrito de compras no está disponible.</p>';
+        return;
+    }
+
+    woocommerce_mini_cart();
+}
+
+function desitec_mega_menu_cart_link_html()
+{
+    if (class_exists('WooCommerce') && function_exists('wc_get_cart_url')) {
+        $url = wc_get_cart_url();
+    } else {
+        $url = home_url('/carrito/');
+    }
+
+    $count = (int) desitec_mega_menu_cart_count();
+    $svg = 'M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2';
+
+    return sprintf(
+        '<a class="dt-menu-cart-link dt-menu-icon-btn" href="%s" aria-label="Ver carrito de compras" aria-haspopup="true" aria-expanded="false"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="%s" /></svg><span class="dt-menu-cart-count" aria-hidden="true">%d</span></a>',
+        esc_url($url),
+        esc_attr($svg),
+        $count
+    );
+}
+
+function desitec_mega_menu_cart_fragments($fragments)
+{
+    if (!class_exists('WooCommerce')) {
+        return $fragments;
+    }
+
+    $fragments['a.dt-menu-cart-link'] = desitec_mega_menu_cart_link_html();
+
+    ob_start();
+    woocommerce_mini_cart();
+    $mini = ob_get_clean();
+
+    $fragments['div.dt-menu-cart-content'] = '<div class="dt-menu-cart-content">' . $mini . '</div>';
+
+    return $fragments;
+}
+
+add_filter('woocommerce_add_to_cart_fragments', 'desitec_mega_menu_cart_fragments');
 
 /**
  * Shortcode
@@ -311,8 +386,15 @@ if (hasActiveDemoRefs(template)) {
   checks += 1
 }
 
-console.log(`---- ${checks}/7 verificaciones correctas ----`)
-if (checks !== 7) {
+if (/@desitec-cart-(count|content)/.test(template)) {
+  console.log('FAIL  quedaron marcadores @desitec-cart- sin reemplazar en el template')
+} else {
+  console.log('OK    marcadores @desitec-cart- reemplazados en el template')
+  checks += 1
+}
+
+console.log(`---- ${checks}/8 verificaciones correctas ----`)
+if (checks !== 8) {
   process.exit(1)
 }
 

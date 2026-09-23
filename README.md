@@ -80,6 +80,7 @@ desitec-mega-menu/
 - **Guardias**: si `dist/` falta, no se encolan assets y se muestra un aviso en el admin; el shortcode evita renders duplicados.
 - El template hereda las referencias `#demo-*` ya comentadas en la fuente (ocultas del menú).
 - `--zip` empaqueta `.build/desitec-mega-menu.zip`, cuyo interior trae la carpeta `desitec-mega-menu/`.
+- **Carrito WooCommerce**: si WooCommerce está activo, el icono del carrito muestra el contador real y el mini-carrito servido (`woocommerce_mini_cart()`); se enqueue `wc-cart-fragments` y se registran fragmentos propios (`a.dt-menu-cart-link`, `div.dt-menu-cart-content`) sin tocar los del tema. Sin WooCommerce el carrito cae a estado vacío. En dev/plugin la simulación usa `?cart=N`.
 
 ## Notas de migración
 
