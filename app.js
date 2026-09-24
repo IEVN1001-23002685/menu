@@ -505,6 +505,7 @@
 
         closeMenus();
         setMobile(false);
+        applyCompact();
 
         if (returnToMobile) {
             mobileToggle.focus({ preventScroll: true });
@@ -514,6 +515,26 @@
                 ?.focus();
         }
     });
+
+    /**
+     * Compactación del header en escritorio: en cuanto el scroll supera 0,
+     * el nav pasa de 100vh a 18vh (busqueda oculta y #menu-region
+     * reacomodado a top: 2px centrado). Al volver arriba se restaura.
+     * Solo aplica en >= 1024px; en móvil no interviene.
+     */
+    const applyCompact = () => {
+        const compact =
+            desktop.matches &&
+            header.dataset.mobileOpen !== "true" &&
+            window.scrollY > 0;
+
+        if ((header.dataset.compact === "true") !== compact) {
+            header.dataset.compact = String(compact);
+        }
+    };
+
+    applyCompact();
+    document.addEventListener("scroll", applyCompact, { passive: true });
 
     // Estado inicial explícito.
     header.dataset.mobileOpen = "false";

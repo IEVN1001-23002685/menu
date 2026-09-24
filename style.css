@@ -52,9 +52,7 @@
 #desitec-mega-menu,
 #desitec-mega-menu :where(a, button, input, select, optgroup, textarea, label, form, nav,
   svg, img, ul, ol, li, div, section, span, h1, h2, h3, h4, h5, h6, p) {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing: border-box; 
   border: 0 solid;
 }
 
@@ -387,10 +385,6 @@
   background-color: var(--dt-surface);
 }
 
-#desitec-mega-menu .dt-menu-panel[data-open="true"] {
-  background-color: var(--dt-surface);
-}
-
 #desitec-mega-menu .dt-menu-panel [role="menu"] {
   padding: 10px;
 }
@@ -498,20 +492,30 @@
 
 /* ─── Escritorio (>=1024px) ──────────────────────────────────── */
 @media (min-width: 1024px) {
-  #desitec-mega-menu .dt-menu-nav {
-    padding-inline: 16rem;
+  #desitec-mega-menu {
+    position: sticky;
+    top: 0;
   }
 
+  #desitec-mega-menu .dt-menu-nav {
+    height: 20vh;
+    transition: height 300ms ease;
+    padding-inline: 10rem;
+  }
+
+  /* En altura completa, las categorías se centran en el espacio restante. */
   #desitec-mega-menu .dt-menu-region {
+    flex: 1;
+    justify-content: center;
     padding-block: 0.5rem;
   }
 
   #desitec-mega-menu .dt-menu-actions {
-    gap: 2.5rem;
+    gap: 1rem;
   }
 
   #desitec-mega-menu .dt-menu-search-input {
-    width: 25rem;
+    width: 20rem;
   }
 
   #desitec-mega-menu .dt-menu-links {
@@ -538,6 +542,15 @@
     border-bottom: 1px solid var(--dt-border);
   }
 
+  /* Estado completo (100vh): el panel se ancla al borde inferior del
+     viewport en vez de quedar debajo de él (top: 100%). */
+  #desitec-mega-menu:not([data-compact="true"]) .dt-menu-panel {
+    top: auto;
+    bottom: 0;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+  }
+
   #desitec-mega-menu .dt-menu-cart:hover .dt-menu-cart-dropdown {
     display: block;
   }
@@ -562,6 +575,27 @@
   #desitec-mega-menu [data-menu-column="3"] {
     grid-column: 3;
     grid-row: 1;
+  }
+
+  /* ─── Estado compacto (scroll): 100vh → 18vh ────────────────── */
+  #desitec-mega-menu[data-compact="true"] .dt-menu-nav {
+    height: 18vh;
+  }
+
+  /* Se oculta la búsqueda al compactarse. */
+  #desitec-mega-menu[data-compact="true"] .dt-menu-search {
+    display: none;
+  }
+
+  /* El bloc de categorías se reacomoda centrado en la parte superior. */
+  #desitec-mega-menu[data-compact="true"] .dt-menu-region {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    padding-block: 0;
+    flex: none;
   }
 }
 

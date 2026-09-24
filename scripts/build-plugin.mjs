@@ -21,6 +21,9 @@ import { fileURLToPath } from 'node:url'
 
 const ZIP = process.argv.includes('--zip')
 
+// Versión única del plugin (header PHP, package.json y fallback de assets).
+const PLUGIN_VERSION = '1.0.9'
+
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const SOURCE = resolve(SCRIPT_DIR, '..')
 const DEST = resolve(SOURCE, '..', 'desitec-mega-menu')
@@ -99,7 +102,7 @@ console.log('Fuentes copiadas.')
 // ---------------------------------------------------------------------------
 const pluginPackage = {
   name: 'menu-desitec-plugin',
-  version: '1.0.3',
+  version: PLUGIN_VERSION,
   private: true,
   type: 'module',
   scripts: {
@@ -193,7 +196,7 @@ writeFileSync(
 /**
  * Plugin Name: Menú Desitec
  * Description: Menú completo de navegación Desitec.
- * Version: 1.0.9
+ * Version: ${PLUGIN_VERSION}
  * Author: Saul Guerra
  */
 
@@ -216,7 +219,7 @@ function desitec_mega_menu_asset_version($file)
         return (string) filemtime($path);
     }
 
-    return '1.0.3';
+    return '${PLUGIN_VERSION}';
 }
 
 /**
