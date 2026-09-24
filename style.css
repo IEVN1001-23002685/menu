@@ -509,6 +509,7 @@
     top: 7rem;
     inset-inline: 0;
     transition: top 300ms ease;
+    box-shadow: 0 3px 6px -3px rgb(0 0 0 / 0.35);
   }
 
   #desitec-mega-menu .dt-menu-actions {
@@ -583,6 +584,7 @@
   #desitec-mega-menu[data-compact="true"] .dt-menu-region {
     top: 1.5rem;
     padding-block: 0;
+    box-shadow: none;
   }
 }
 
