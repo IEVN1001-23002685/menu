@@ -112,7 +112,6 @@
 #desitec-mega-menu img,
 #desitec-mega-menu svg {
   display: block;
-  vertical-align: middle;
 }
 
 #desitec-mega-menu img {
@@ -500,7 +499,7 @@
   }
 
   #desitec-mega-menu .dt-menu-nav {
-    height: 20vh;
+    height: max(20vh, 11.25rem);
     transition: height 300ms ease;
     padding-inline: 10rem;
   }
@@ -572,11 +571,11 @@
 
   /* ─── Estado compacto (scroll): 20vh → 10vh ─────────────────── */
   #desitec-mega-menu[data-compact="true"] .dt-menu-nav {
-    height: 10vh;
+    height: max(10vh, 5.75rem);
   }
 
-  /* Se oculta la búsqueda al compactarse. */
-  #desitec-mega-menu[data-compact="true"] .dt-menu-search {
+  /* Solo se oculta el input; el botón de búsqueda queda visible. */
+  #desitec-mega-menu[data-compact="true"] .dt-menu-search-input {
     display: none;
   }
 
