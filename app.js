@@ -522,13 +522,20 @@
      * reacomodado a top: 2px a ancho completo). Al volver arriba se restaura.
      * Solo aplica en >= 1024px; en móvil no interviene.
      */
+    const COMPACT_SCROLL_OFFSET = 80;
+
     const applyCompact = () => {
+        const wasCompact = header.dataset.compact === "true";
+        const scrolled = wasCompact
+            ? window.scrollY > 0
+            : window.scrollY > COMPACT_SCROLL_OFFSET;
+
         const compact =
             desktop.matches &&
             header.dataset.mobileOpen !== "true" &&
-            window.scrollY > 0;
+            scrolled;
 
-        if ((header.dataset.compact === "true") !== compact) {
+        if (wasCompact !== compact) {
             header.dataset.compact = String(compact);
         }
     };

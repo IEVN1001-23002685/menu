@@ -52,7 +52,9 @@
 #desitec-mega-menu,
 #desitec-mega-menu :where(a, button, input, select, optgroup, textarea, label, form, nav,
   svg, img, ul, ol, li, div, section, span, h1, h2, h3, h4, h5, h6, p) {
-  box-sizing: border-box; 
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   border: 0 solid;
 }
 
@@ -504,7 +506,11 @@
   }
 
   #desitec-mega-menu .dt-menu-region {
+    position: absolute;
+    top: 3.75rem;
+    inset-inline: 0;
     padding-block: 0.5rem;
+    transition: top 300ms ease;
   }
 
   #desitec-mega-menu .dt-menu-actions {
@@ -512,7 +518,7 @@
   }
 
   #desitec-mega-menu .dt-menu-search-input {
-    width: 20rem;
+    width: 20rem; 
   }
 
   #desitec-mega-menu .dt-menu-links {
@@ -565,9 +571,9 @@
     grid-row: 1;
   }
 
-  /* ─── Estado compacto (scroll): 20vh → 18vh ─────────────────── */
+  /* ─── Estado compacto (scroll): 20vh → 10vh ─────────────────── */
   #desitec-mega-menu[data-compact="true"] .dt-menu-nav {
-    height: 18vh;
+    height: 10vh;
   }
 
   /* Se oculta la búsqueda al compactarse. */
@@ -577,9 +583,7 @@
 
   /* El bloc de categorías sube a ancho completo en la parte superior. */
   #desitec-mega-menu[data-compact="true"] .dt-menu-region {
-    position: absolute;
-    top: 2px;
-    inset-inline: 0;
+    top: 1.5rem;
     padding-block: 0;
   }
 }
