@@ -518,8 +518,8 @@
 
     /**
      * Compactación del header en escritorio: en cuanto el scroll supera 0,
-     * el nav pasa de 100vh a 18vh (busqueda oculta y #menu-region
-     * reacomodado a top: 2px centrado). Al volver arriba se restaura.
+     * el nav pasa de 20vh a 18vh (busqueda oculta y #menu-region
+     * reacomodado a top: 2px a ancho completo). Al volver arriba se restaura.
      * Solo aplica en >= 1024px; en móvil no interviene.
      */
     const applyCompact = () => {

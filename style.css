@@ -503,10 +503,7 @@
     padding-inline: 10rem;
   }
 
-  /* En altura completa, las categorías se centran en el espacio restante. */
   #desitec-mega-menu .dt-menu-region {
-    flex: 1;
-    justify-content: center;
     padding-block: 0.5rem;
   }
 
@@ -542,15 +539,6 @@
     border-bottom: 1px solid var(--dt-border);
   }
 
-  /* Estado completo (100vh): el panel se ancla al borde inferior del
-     viewport en vez de quedar debajo de él (top: 100%). */
-  #desitec-mega-menu:not([data-compact="true"]) .dt-menu-panel {
-    top: auto;
-    bottom: 0;
-    max-height: calc(100vh - 8rem);
-    overflow-y: auto;
-  }
-
   #desitec-mega-menu .dt-menu-cart:hover .dt-menu-cart-dropdown {
     display: block;
   }
@@ -577,7 +565,7 @@
     grid-row: 1;
   }
 
-  /* ─── Estado compacto (scroll): 100vh → 18vh ────────────────── */
+  /* ─── Estado compacto (scroll): 20vh → 18vh ─────────────────── */
   #desitec-mega-menu[data-compact="true"] .dt-menu-nav {
     height: 18vh;
   }
@@ -587,15 +575,12 @@
     display: none;
   }
 
-  /* El bloc de categorías se reacomoda centrado en la parte superior. */
+  /* El bloc de categorías sube a ancho completo en la parte superior. */
   #desitec-mega-menu[data-compact="true"] .dt-menu-region {
     position: absolute;
     top: 2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
+    inset-inline: 0;
     padding-block: 0;
-    flex: none;
   }
 }
 
