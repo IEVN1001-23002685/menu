@@ -559,7 +559,7 @@
   #desitec-mega-menu .dt-menu-panel {
     position: absolute;
     inset-inline: 0;
-    top: 100%;
+    top: calc(100% + 10px); 
     border-bottom: 1px solid var(--dt-border);
   }
 

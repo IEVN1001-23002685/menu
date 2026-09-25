@@ -5,16 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script type="module" src="/main.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>Menu</title>
 </head>
 
 <body>
   <header id="desitec-mega-menu">
     <nav aria-label="Navegación principal" class="dt-menu-nav">
+      <p id="menu-live" class="dt-menu-sr-only" role="status" aria-live="polite"></p>
       <div class="dt-menu-header">
         <button id="mobile-back" type="button" aria-label="Volver al nivel anterior" hidden
           class="dt-menu-icon-btn dt-menu-mobile-only">
@@ -94,11 +91,11 @@
                       <div data-menu-row="1" class="dt-menu-branch">
                         <a id="services-alarm-link"
                           href="https://www.desitec.com.mx/empresa-de-alarma-contra-incendios/">
-                          Alarma de Incendio
+                          Servicios de Alarma contra Incendio
                         </a>
                         <button id="services-alarm-toggle" type="button" data-menu-toggle aria-haspopup="true"
                           data-level="1" aria-controls="services-alarm-panel" aria-expanded="false"
-                          aria-label="Desplegar Alarma de Incendio" class="dt-menu-toggle">
+                          aria-label="Desplegar Servicios de Alarma contra Incendio" class="dt-menu-toggle">
                           <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
                             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
@@ -109,11 +106,11 @@
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
                         <a id="services-fire-link" href="https://www.desitec.com.mx/sistema-contra-incendio/">
-                          Sistemas contra incendio
+                          Servicios contra Incendio
                         </a>
                         <button id="services-fire-toggle" type="button" data-menu-toggle aria-haspopup="true"
                           data-level="1" aria-controls="services-fire-panel" aria-expanded="false"
-                          aria-label="Desplegar Sistemas contra incendio" class="dt-menu-toggle">
+                          aria-label="Desplegar Servicios contra Incendio" class="dt-menu-toggle">
                           <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
                             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
@@ -124,7 +121,7 @@
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
                         <a id="services-firefighters-link" href="https://www.desitec.com.mx/equipo-de-bomberos/">
-                          Equipos de bombero
+                          Suministro de Equipos de Bombero
                         </a>
                         <!-- <button id="services-firefighters-toggle" type="button" data-menu-toggle
   aria-haspopup="true" data-level="1"
@@ -142,7 +139,7 @@
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
                         <a id="services-cctv-link" href="https://www.desitec.com.mx/camaras-de-seguridad/">
-                          CCTV
+                          Instalación de CCTV
                         </a>
                         <!--  <button id="services-cctv-toggle" type="button" data-menu-toggle aria-haspopup="true"
                           data-level="1" aria-controls="services-cctv-panel" aria-expanded="false"
@@ -156,12 +153,12 @@
                     </li>
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
-                        <a id="services-networks-link"
-                          href="https://www.desitec.com.mx/telecomunicaciones/">Administración
-                          de redes</a>
+                        <a id="services-networks-link" href="https://www.desitec.com.mx/telecomunicaciones/">Instalación
+                          y Administración
+                          de Redes</a>
                         <button id="services-networks-toggle" type="button" data-menu-toggle aria-haspopup="true"
                           data-level="1" aria-controls="services-networks-panel" aria-expanded="false"
-                          aria-label="Desplegar Administración de redes" class="dt-menu-toggle">
+                          aria-label="Desplegar Instalación y Administración de Redes" class="dt-menu-toggle">
                           <svg class="dt-menu-chevron" width="22" height="22" viewBox="0 0 22 22" fill="none"
                             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
@@ -171,8 +168,9 @@
                     </li>
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
-                        <a id="services-voice-link" href="https://www.desitec.com.mx/voceo-y-notificacion/">Voceo y
-                          notificación</a>
+                        <a id="services-voice-link" href="https://www.desitec.com.mx/voceo-y-notificacion/">Instalación
+                          de Sistemas de Voceo y
+                          Notificación</a>
                         <!-- <button id="services-voice-toggle" type="button" data-menu-toggle
   aria-haspopup="true" data-level="1"
   aria-controls="services-voice-panel" aria-expanded="false"
@@ -188,8 +186,9 @@
                     </li>
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
-                        <a id="services-access-link" href="https://www.desitec.com.mx/control-de-acceso/">Control de
-                          acceso</a>
+                        <a id="services-access-link" href="https://www.desitec.com.mx/control-de-acceso/">Instalación de
+                          Control de
+                          Acceso</a>
                         <!-- <button id="services-access-toggle" type="button" data-menu-toggle
   aria-haspopup="true" data-level="1"
   aria-controls="services-access-panel" aria-expanded="false"
@@ -206,8 +205,8 @@
                     <li>
                       <div data-menu-row="1" class="dt-menu-branch">
                         <a id="services-grounding-link"
-                          href="https://www.desitec.com.mx/tierra-fisica-y-pararrayos/">Tierras
-                          físicas y pararrayos</a>
+                          href="https://www.desitec.com.mx/tierra-fisica-y-pararrayos/">Instalación de Tierras
+                          Físicas y Pararrayos</a>
                       </div>
                     </li>
                     <!-- <li>
