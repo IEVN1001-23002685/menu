@@ -13,12 +13,44 @@
   --dt-accent: #ba5020;
   --dt-border: #d2d2d7;
   --dt-input: #ffffff;
-
   font-family: "Archivo", sans-serif;
   color: var(--dt-content);
   position: relative;
   z-index: 50;
   background-color: var(--dt-surface);
+}
+
+/* ─── Fuentes autocontenidas (Archivo, OFL) ──────────────────── */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/Archivo-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/Archivo-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/Archivo-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/Archivo-Bold.woff2") format("woff2");
 }
 
 /* Tema oscuro automático según el sistema operativo. */
@@ -781,5 +813,19 @@
 @media (min-width: 640px) {
   #desitec-mega-menu .dt-menu-search {
     display: flex;
+  }
+}
+
+/* En modo oscuro la sombra de la fila de categorías carece de sentido. */
+@media (prefers-color-scheme: dark) {
+  #desitec-mega-menu .dt-menu-region {
+    box-shadow: none;
+  }
+}
+
+/* Modo claro: el foco del input de búsqueda usa un gris del token en vez del naranja. */
+@media (prefers-color-scheme: light) {
+  #desitec-mega-menu #site-search:focus-visible {
+    outline-color: var(--dt-border);
   }
 }
