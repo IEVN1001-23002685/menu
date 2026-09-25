@@ -128,6 +128,7 @@ writeFileSync(
 import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
+  base: './',
   build: {
     cssCodeSplit: false,
     rollupOptions: {
@@ -263,6 +264,20 @@ function desitec_mega_menu_assets()
 }
 
 add_action('wp_enqueue_scripts', 'desitec_mega_menu_assets');
+
+/**
+ * WP Rocket: impedir que retrase, combine o minifique el JS del menú.
+ * El delay de WP Rocket impide que el listener de scroll (estado compacto)
+ * se registre al arranque, por lo que la animación del header no se aplica
+ * en producción. Si WP Rocket no está activo, los filtros se ignoran.
+ */
+function desitec_mega_menu_wp_rocket_exclusions($excluded)
+{
+    $excluded[] = 'plugins/desitec-mega-menu/dist/menu.js';
+    return $excluded;
+}
+add_filter('rocket_delay_js_exclusions', 'desitec_mega_menu_wp_rocket_exclusions');
+add_filter('rocket_exclude_js', 'desitec_mega_menu_wp_rocket_exclusions');
 
 /**
  * Aviso en el admin si los artefactos compilados faltan.
