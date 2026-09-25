@@ -26,7 +26,6 @@ menu/
 ├── src/
 │   └── assets/          # Imágenes (logo, etc.)
 ├── fonts/               # Archivo 400/500/600/700 autocontenidas (WOFF2, OFL)
-├── css/                 # Estilos demo de desarrollo (hero, servicios)
 ├── vite.config.ts       # Configuración de build
 ├── package.json
 ├── package-lock.json
