@@ -15,8 +15,9 @@
   --dt-input: #ffffff;
   font-family: "Archivo", sans-serif;
   color: var(--dt-content);
-  position: relative;
-  z-index: 50;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: var(--dt-surface);
 }
 
@@ -512,11 +513,6 @@
 
 /* ─── Escritorio (>=1024px) ──────────────────────────────────── */
 @media (min-width: 1024px) {
-  #desitec-mega-menu {
-    position: sticky;
-    top: 0;
-  }
-
   #desitec-mega-menu .dt-menu-nav {
     height: max(20vh, 11.25rem);
     transition: height 1s ease;
