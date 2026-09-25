@@ -431,7 +431,7 @@ if (ZIP) {
     'src/fonts',
   ]
   for (const f of slim) {
-    rmSync(join(wpDir, f), { recursive: false, force: true })
+    rmSync(join(wpDir, f), { recursive: true, force: true })
   }
   console.log(`Zip slim: eliminados ${slim.join(', ')} del plugin empaquetado.`)
 
