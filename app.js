@@ -181,8 +181,6 @@
         });
     }
 
-    let focusTrapHandler = null;
-
     function trapFocus(event) {
         if (event.key !== "Tab") return;
         const focusable = header.querySelectorAll(
@@ -517,9 +515,10 @@
     });
 
     /**
-     * Compactación del header en escritorio: en cuanto el scroll supera 0,
-     * el nav pasa de 20vh a 18vh (busqueda oculta y #menu-region
-     * reacomodado a top: 2px a ancho completo). Al volver arriba se restaura.
+     * Compactación del header en escritorio: al superar el umbral de scroll
+     * (COMPACT_SCROLL_OFFSET = 80) el nav pasa de max(20vh, 11.25rem) a
+     * max(10vh, 5.75rem), se oculta el input de búsqueda y #menu-region se
+     * reacomoda a top: 1.5rem. Al volver arriba (scrollY = 0) se restaura.
      * Solo aplica en >= 1024px; en móvil no interviene.
      */
     const COMPACT_SCROLL_OFFSET = 80;
