@@ -108,8 +108,6 @@
 #desitec-mega-menu ol,
 #desitec-mega-menu ul {
   list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 #desitec-mega-menu button,
@@ -125,8 +123,6 @@
   line-height: inherit;
   letter-spacing: inherit;
   color: inherit;
-  margin: 0;
-  padding: 0;
 }
 
 #desitec-mega-menu button,
@@ -514,15 +510,6 @@
   line-height: 1.5;
 }
 
-#desitec-mega-menu .dt-menu-catlist .dt-menu-catlabel {
-  display: block;
-  padding-block: 0.25rem;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.5;
-  cursor: default;
-}
-
 /* ─── Escritorio (>=1024px) ──────────────────────────────────── */
 @media (min-width: 1024px) {
   #desitec-mega-menu {
@@ -532,16 +519,16 @@
 
   #desitec-mega-menu .dt-menu-nav {
     height: max(20vh, 11.25rem);
-    transition: height 300ms ease;
+    transition: height 1s ease;
     padding-inline: 10rem;
+    box-shadow: 0 3px 6px -3px rgb(0 0 0 / 0.35);
   }
 
   #desitec-mega-menu .dt-menu-region {
     position: absolute;
     top: 7rem;
     inset-inline: 0;
-    transition: top 300ms ease;
-    box-shadow: 0 3px 6px -3px rgb(0 0 0 / 0.35);
+    transition: top 1s ease;
   }
 
   #desitec-mega-menu .dt-menu-actions {
@@ -549,7 +536,7 @@
   }
 
   #desitec-mega-menu .dt-menu-search-input {
-    width: 30rem; 
+    width: 30rem;
   }
 
   #desitec-mega-menu .dt-menu-links {
@@ -616,7 +603,6 @@
   #desitec-mega-menu[data-compact="true"] .dt-menu-region {
     top: 1.5rem;
     padding-block: 0;
-    box-shadow: none;
   }
 }
 
@@ -816,9 +802,9 @@
   }
 }
 
-/* En modo oscuro la sombra de la fila de categorías carece de sentido. */
+/* En modo oscuro la sombra del header carece de sentido. */
 @media (prefers-color-scheme: dark) {
-  #desitec-mega-menu .dt-menu-region {
+  #desitec-mega-menu .dt-menu-nav {
     box-shadow: none;
   }
 }
@@ -827,5 +813,16 @@
 @media (prefers-color-scheme: light) {
   #desitec-mega-menu #site-search:focus-visible {
     outline-color: var(--dt-border);
+  }
+}
+
+/* Movimiento reducido: sin transiciones animadas en el menú. */
+@media (prefers-reduced-motion: reduce) {
+
+  #desitec-mega-menu .dt-menu-nav,
+  #desitec-mega-menu .dt-menu-region,
+  #desitec-mega-menu .dt-menu-chevron,
+  #desitec-mega-menu .dt-menu-icon-btn {
+    transition: none;
   }
 }

@@ -95,7 +95,15 @@ if (!existsSync(logo)) {
   process.exit(1)
 }
 copyFileSync(logo, join(DEST, 'src', 'assets', 'Logotipo_Short_Desitec.png'))
-console.log('Fuentes copiadas.')
+console.log('Logo copiado.')
+
+const fontsDir = join(SOURCE, 'fonts')
+if (!existsSync(fontsDir)) {
+  console.error(`ERROR: falta ${fontsDir}`)
+  process.exit(1)
+}
+cpSync(fontsDir, join(DEST, 'src', 'fonts'), { recursive: true })
+console.log('Fuentes (src/fonts) copiadas.')
 
 // ---------------------------------------------------------------------------
 // 2. package.json + vite.config.js del plugin
@@ -420,6 +428,7 @@ if (ZIP) {
     'src/app.js',
     'src/main.js',
     'src/style.css',
+    'src/fonts',
   ]
   for (const f of slim) {
     rmSync(join(wpDir, f), { recursive: false, force: true })

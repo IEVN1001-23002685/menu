@@ -13,6 +13,7 @@ La migración eliminó por completo Tailwind CSS: todos los estilos quedan encap
 - **Móvil**: navegación por *vistas* (profundidad `data-menu-depth`) con botón "Atrás" y bloqueo del scroll del body.
 - **Accesibilidad**: atributos ARIA, *focus trap*, navegación por teclado y `:focus-visible`.
 - **Busqueda** incluida (formulario nativo) y URLs reales del catálogo Desitec.
+- **Fuentes autocontenidas**: Archivo (OFL) en WOFF2 dentro de `fonts/`, cargadas con `@font-face` y `font-display: swap`. Sin dependencia de Google Fonts ni de un `<head>` externo (funciona igual dentro del plugin WordPress).
 
 ## Estructura
 
@@ -24,7 +25,8 @@ menu/
 ├── style.css            # Estilos aislados bajo #desitec-mega-menu
 ├── src/
 │   └── assets/          # Imágenes (logo, etc.)
-├── public/              # Favicon y sprites (entorno de desarrollo)
+├── fonts/               # Archivo 400/500/600/700 autocontenidas (WOFF2, OFL)
+├── css/                 # Estilos demo de desarrollo (hero, servicios)
 ├── vite.config.ts       # Configuración de build
 ├── package.json
 ├── package-lock.json
