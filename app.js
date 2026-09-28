@@ -542,9 +542,13 @@
     if (mobileBack) mobileBack.hidden = true;
 
     // ─── aria-current="page" dinámico según URL ───
-    const currentUrl = location.href;
+    const stripSlash = (path) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
+    const currentPath = stripSlash(new URL(location.href).pathname);
+
     for (const anchor of document.querySelectorAll("#nav-links > li[data-menu-row='0'] a.dt-menu-link")) {
-        if (anchor.href === currentUrl || (anchor.href !== location.origin + "/" && currentUrl.startsWith(anchor.href))) {
+        const linkPath = stripSlash(new URL(anchor.href).pathname);
+        if (linkPath === "/") continue;
+        if (currentPath === linkPath || currentPath.startsWith(linkPath + "/")) {
             anchor.setAttribute("aria-current", "page");
         }
     }
