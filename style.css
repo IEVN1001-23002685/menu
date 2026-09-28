@@ -21,6 +21,17 @@
   background-color: var(--dt-surface);
 }
 
+/* Admin bar de WordPress (usuarios logueados): baja el sticky un escalón. */
+body.admin-bar #desitec-mega-menu {
+  top: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar #desitec-mega-menu {
+    top: 46px;
+  }
+}
+
 /* ─── Fuentes autocontenidas (Archivo, OFL) ──────────────────── */
 @font-face {
   font-family: "Archivo";
