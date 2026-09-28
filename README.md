@@ -54,7 +54,7 @@ El build emite en `dist/`:
 - `menu.js` — lógica compilada.
 - `index.html` y los assets referenciados.
 
-> Para revisar el highlight de un ítem de la primera fila usa `?page=slug` (p. ej. `?page=nosotros`, `?page=casos-de-exito`); funciona en desarrollo y también dentro del plugin de WordPress.
+El ítem activo de la primera fila se resalta automáticamente según la URL actual (`aria-current="page"`).
 
 ## Plugin WordPress (`desitec-mega-menu/`)
 
@@ -83,7 +83,7 @@ desitec-mega-menu/
 - **Guardias**: si `dist/` falta, no se encolan assets y se muestra un aviso en el admin; el shortcode evita renders duplicados.
 - El template hereda las referencias `#demo-*` ya comentadas en la fuente (ocultas del menú).
 - `build:zip` empaqueta `.build/desitec-mega-menu.zip` en versión **slim** (solo runtime: `desitec-mega-menu.php`, `templates/menu.php`, `dist/` y `src/assets/` logo; sin `package.json`, `vite.config.js`, `src/*.js` ni `style.css`).
-- **Carrito WooCommerce**: si WooCommerce está activo, el icono del carrito muestra el contador real y el mini-carrito servido (`woocommerce_mini_cart()`); se enqueue `wc-cart-fragments` y se registran fragmentos propios (`a.dt-menu-cart-link`, `div.dt-menu-cart-content`) sin tocar los del tema. Sin WooCommerce el carrito cae a estado vacío. En dev/plugin la simulación usa `?cart=N`.
+- **Carrito WooCommerce**: si WooCommerce está activo, el icono del carrito muestra el contador real y el mini-carrito servido (`woocommerce_mini_cart()`); se enqueue `wc-cart-fragments` y se registran fragmentos propios (`a.dt-menu-cart-link`, `div.dt-menu-cart-content`) sin tocar los del tema. Sin WooCommerce el carrito cae a estado vacío.
 
 ## Notas de migración
 

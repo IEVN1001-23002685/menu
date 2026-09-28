@@ -555,16 +555,7 @@
         }
     }
 
-    const simPage = new URLSearchParams(location.search).get("page");
-    if (simPage) {
-        const slug = (simPage.startsWith("/") ? simPage : "/" + simPage).replace(/\/$/, "");
-        const items = document.querySelectorAll("#nav-links li[data-menu-row='0'] a.dt-menu-link");
-        items.forEach((a) => a.removeAttribute("aria-current"));
-        const hit = [...items].find((a) => new URL(a.href).pathname.replace(/\/$/, "") === slug);
-        hit?.setAttribute("aria-current", "page");
-    }
-
-    // ─── Carrito: toggle en móvil + simulación de contador (?cart=N) ───
+    // ─── Carrito: toggle en móvil ───
     const cart = header.querySelector(".dt-menu-cart");
     const setCartOpen = (open) => {
         if (!cart) return;
@@ -583,12 +574,6 @@
         const count = cart.querySelector(".dt-menu-cart-count");
         if (count && count.textContent.trim() === "") {
             count.textContent = "0";
-        }
-
-        const simCart = new URLSearchParams(location.search).get("cart");
-        if (simCart) {
-            const value = parseInt(simCart, 10);
-            count.textContent = String(Number.isNaN(value) || value < 0 ? 0 : value);
         }
 
         const content = cart.querySelector(".dt-menu-cart-content");
