@@ -258,14 +258,8 @@
         setMobileDepth(levelToClose, false);
 
         window.requestAnimationFrame(() => {
-            if (mobileDepth === 0) {
-                // Al volver a la raíz, Servicios/Tienda ya vuelven a estar visibles.
-                owner?.focus({ preventScroll: true });
-                return;
-            }
-
-            // El disparador del nivel que acabamos de abandonar pertenece
-            // a la vista anterior y vuelve a ser visible.
+            // El disparador del nivel que acabamos de abandonar vuelve a
+            // ser visible en la vista anterior (o en la raíz si es 0).
             owner?.focus({ preventScroll: true });
         });
     }
