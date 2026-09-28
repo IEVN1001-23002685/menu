@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url'
 const ZIP = process.argv.includes('--zip')
 
 // Versión única del plugin (header PHP, package.json y fallback de assets).
-const PLUGIN_VERSION = '2.0.0'
+const PLUGIN_VERSION = '2.0.1'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const SOURCE = resolve(SCRIPT_DIR, '..')

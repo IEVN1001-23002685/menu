@@ -527,6 +527,15 @@
     transition: top 1s ease;
   }
 
+  /* Los controles del header (logo, lupa, carrito) deben quedar por encima
+     de #menu-region (position: absolute) para seguir siendo cliqueables
+     cuando el bloque pasa al estado compacto (top: 1.5rem). */
+  #desitec-mega-menu .dt-menu-brand,
+  #desitec-mega-menu .dt-menu-actions {
+    position: relative;
+    z-index: 1;
+  }
+
   #desitec-mega-menu .dt-menu-actions {
     gap: 1rem;
   }
