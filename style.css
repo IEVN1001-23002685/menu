@@ -415,7 +415,8 @@
   background-color: var(--dt-surface);
 }
 
-#desitec-mega-menu .dt-menu-panel [role="menu"] {
+#desitec-mega-menu .dt-menu-panel .dt-menu-catlist,
+#desitec-mega-menu .dt-menu-panel .dt-menu-sublist {
   padding: 10px;
 }
 
@@ -749,7 +750,8 @@
   }
 
   /* En móvil cada lista se ve como una página. */
-  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel [role="menu"] {
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-catlist,
+  #desitec-mega-menu[data-mobile-open="true"] .dt-menu-panel .dt-menu-sublist {
     display: grid;
     gap: 0;
     padding: 0;
