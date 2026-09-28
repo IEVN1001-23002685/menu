@@ -183,9 +183,9 @@
 
     function trapFocus(event) {
         if (event.key !== "Tab") return;
-        const focusable = header.querySelectorAll(
+        const focusable = [...header.querySelectorAll(
             'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
+        )].filter((el) => el.getClientRects().length > 0);
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
