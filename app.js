@@ -517,7 +517,16 @@
      */
     const COMPACT_SCROLL_OFFSET = 80;
 
+    // ─── Búsqueda en estado compacto ───
+    const searchInput = header.querySelector(".dt-menu-search-input");
+    const searchButton = header.querySelector(".dt-menu-search button[type='submit']");
+
+    const isSearching = () =>
+        document.activeElement === searchInput ||
+        (searchInput && searchInput.value.trim() !== "");
+
     const applyCompact = () => {
+        if (isSearching()) return; // no compactar mientras no se termine de buscar
         const wasCompact = header.dataset.compact === "true";
         const scrolled = wasCompact
             ? window.scrollY > 0
@@ -535,6 +544,26 @@
 
     applyCompact();
     document.addEventListener("scroll", applyCompact, { passive: true });
+
+    if (searchButton && searchInput) {
+        searchButton.addEventListener("click", (event) => {
+            // En compacto la lupa devuelve la navegación a su primera posición.
+            if (desktop.matches && header.dataset.compact === "true") {
+                event.preventDefault();
+                header.dataset.compact = "false";
+                window.requestAnimationFrame(() => searchInput.focus());
+                return;
+            }
+            // Con la barra visible evita navegar a /?s= con la búsqueda vacía.
+            if (searchInput.value.trim() === "") {
+                event.preventDefault();
+                searchInput.focus();
+            }
+        });
+        searchInput.addEventListener("blur", () => {
+            if (searchInput.value.trim() === "") applyCompact();
+        });
+    }
 
     // Estado inicial explícito.
     header.dataset.mobileOpen = "false";
