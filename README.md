@@ -85,6 +85,34 @@ desitec-mega-menu/
 - `build:zip` empaqueta `.build/desitec-mega-menu.zip` en versión **slim** (solo runtime: `desitec-mega-menu.php`, `templates/menu.php`, `dist/` y `src/assets/` logo; sin `package.json`, `vite.config.js`, `src/*.js` ni `style.css`).
 - **Carrito WooCommerce**: si WooCommerce está activo, el icono del carrito muestra el contador real y el mini-carrito servido (`woocommerce_mini_cart()`); se enqueue `wc-cart-fragments` y se registran fragmentos propios (`a.dt-menu-cart-link`, `div.dt-menu-cart-content`) sin tocar los del tema. Sin WooCommerce el carrito cae a estado vacío.
 
+## Versiones
+
+Versión actual del plugin: **2.0.2**
+
+- `scripts/build-plugin.mjs` (`PLUGIN_VERSION`) es la **fuente canónica** de la versión: de ahí salen el header `Version:` del PHP generado y el fallback de `desitec_mega_menu_asset_version()`.
+- `package.json` y `package-lock.json` deben mantenerse sincronizados con `PLUGIN_VERSION`.
+- El build de Vite no inyecta versión en los assets: el cache-busting usa `filemtime()` de `dist/`.
+
+### Changelog
+
+#### 2.0.2
+
+- Agrega la categoría **Jacks y plugs de red** al submenú **Tienda → Telecomunicaciones → Cableado estructurado**.
+- Sincroniza `package.json`, `package-lock.json` y `PLUGIN_VERSION` en `2.0.2`.
+
+#### 2.0.1
+
+- Búsqueda compacta en escritorio.
+- Corrección de enlaces del catálogo (sensores de flama y fundas para extintores).
+- Mejoras de accesibilidad: *focus trap*, `aria-current` dinámico y estilos móviles.
+- Ajuste de la posición *sticky* del menú con la barra de administración de WordPress.
+
+#### 2.0.0
+
+- Migración a Vite + CSS puro encapsulado bajo `#desitec-mega-menu` (sin Tailwind).
+- Integración con WooCommerce: contador y mini-carrito.
+- Plugin WordPress `desitec-mega-menu/`: shortcode `[desitec_menu]`, cache-busting por `filemtime()` y build *slim* para `build:zip`.
+
 ## Notas de migración
 
 - Nomenclatura de clases con prefijo `dt-menu-*` (estados: `is-open` / `is-hidden`).
