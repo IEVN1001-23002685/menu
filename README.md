@@ -87,13 +87,19 @@ desitec-mega-menu/
 
 ## Versiones
 
-Versión actual del plugin: **2.0.2**
+Versión actual del plugin: **2.0.3**
 
 - `scripts/build-plugin.mjs` (`PLUGIN_VERSION`) es la **fuente canónica** de la versión: de ahí salen el header `Version:` del PHP generado y el fallback de `desitec_mega_menu_asset_version()`.
 - `package.json` y `package-lock.json` deben mantenerse sincronizados con `PLUGIN_VERSION`.
 - El build de Vite no inyecta versión en los assets: el cache-busting usa `filemtime()` de `dist/`.
 
 ### Changelog
+
+#### 2.0.3
+
+- Agrega la categoría **Sistema Amerex para cocina** al submenú **Tienda → Agentes extintores**.
+- Corrige etiquetas del catálogo para que coincidan con los nombres reales del sitio: **Arneses**, **Materiales para tierra física**, **Torres y mástiles**, **Herramientas y accesorios**, **Módulos y accesorios**, **Emergencia y primeros auxilios**, **Cámaras fisheye** y **Sistema de control de acceso**.
+- Sincroniza `package.json`, `package-lock.json` y `PLUGIN_VERSION` en `2.0.3`.
 
 #### 2.0.2
 
